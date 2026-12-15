@@ -1,0 +1,7 @@
+scenario,status,proven_optimal,seconds,total_usd,per_machine_usd,purchase_usd,freight_usd,packaging_usd,duty_usd,labour_usd,assembly_setup_usd,assembly,part_sites,n_source_countries,top_sources,india_value_share,intl_kg_per_machine,air_share_of_intl_kg,lead_days,delivery_mode
+none,Optimal,True,4.6,86658.3,86658.3,67158.13,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+no Indian suppliers,Optimal,True,15.3,97519.09,97519.09,62965.8,239.04,2172.43,14815.18,10286.64,7040.0,India,India,6,Japan 83%; Indonesia 8%; Germany 5%; China 2%,0.0,3790.91,0.0066,22.17,local
+no Indian factories or assembly,Optimal,True,3.2,104167.9,104167.9,61780.53,49.62,2173.53,23095.66,9148.55,7920.0,Indonesia,Indonesia,4,Japan 83%; India 13%; Indonesia 4%; China 0%,0.1262,7551.81,0.0,16.3,sea
+India fully unavailable (still the market),Optimal,True,2.5,104898.07,104898.07,62970.57,48.56,2172.93,22637.46,9148.55,7920.0,Indonesia,Indonesia,4,Japan 83%; Indonesia 12%; Germany 5%; China 0%,0.0,7320.93,0.0,30.23,sea
+no Chinese suppliers,Optimal,True,2.5,86658.3,86658.3,67158.13,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+no Indian or Chinese suppliers,Optimal,True,3.7,97555.8,97555.8,62966.2,239.22,2173.53,14850.21,10286.64,7040.0,India,India,5,Japan 83%; Indonesia 10%; Germany 5%; Australia 2%,0.0,3790.91,0.0066,22.17,local

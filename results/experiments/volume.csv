@@ -1,0 +1,5 @@
+scenario,status,proven_optimal,seconds,total_usd,per_machine_usd,purchase_usd,freight_usd,packaging_usd,duty_usd,labour_usd,assembly_setup_usd,assembly,part_sites,n_source_countries,top_sources,india_value_share,intl_kg_per_machine,air_share_of_intl_kg,lead_days,delivery_mode
+1 machines,Optimal,True,7.9,86658.3,86658.3,67158.13,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+5 machines,Optimal,True,8.0,405131.49,81026.3,335790.65,0.0,10867.67,0.0,51433.18,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+20 machines,Optimal,True,9.1,1599405.97,79970.3,1343162.6,0.0,43470.67,0.0,205732.7,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+100 machines,Optimal,True,8.7,7968869.86,79688.7,6715812.99,0.0,217353.37,0.0,1028663.5,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local

@@ -1,0 +1,7 @@
+scenario,status,proven_optimal,seconds,total_usd,per_machine_usd,purchase_usd,freight_usd,packaging_usd,duty_usd,labour_usd,assembly_setup_usd,assembly,part_sites,n_source_countries,top_sources,india_value_share,intl_kg_per_machine,air_share_of_intl_kg,lead_days,delivery_mode
+market India,Optimal,True,5.6,86658.3,86658.3,67158.13,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+market USA,Optimal,True,6.3,86783.46,86783.46,67158.13,125.16,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,3790.91,0.0,28.36,sea
+market Germany,Optimal,True,6.7,99201.73,99201.73,61780.53,132.18,2173.53,18046.94,9148.55,7920.0,Indonesia,Indonesia,4,Japan 83%; India 13%; Indonesia 4%; China 0%,0.1262,7551.81,0.0,33.02,sea
+market China,Optimal,True,26.0,95259.98,95259.98,61780.53,49.33,2173.53,14188.04,9148.55,7920.0,Indonesia,Indonesia,4,Japan 83%; India 13%; Indonesia 4%; China 0%,0.1262,7551.81,0.0,16.24,sea
+market Japan,Optimal,True,6.9,93344.63,93344.63,61780.53,63.43,2173.53,12258.59,9148.55,7920.0,Indonesia,Indonesia,4,Japan 83%; India 13%; Indonesia 4%; China 0%,0.1262,7551.81,0.0,19.1,sea
+market Brazil,Optimal,True,33.6,108487.15,108487.15,61781.84,169.19,2172.93,27294.63,9148.55,7920.0,Indonesia,Indonesia,4,Japan 83%; India 13%; Indonesia 4%; China 0%,0.126,7551.81,0.0,40.52,sea

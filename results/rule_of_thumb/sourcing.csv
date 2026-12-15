@@ -1,0 +1,90 @@
+part,component,qty_per_machine,unit,bought_in,made_in,mode,unit_price_usd,kg_per_machine
+Shim Coils,Cu,15,kg,China,India,sea,7.5,15.0
+Shim Coils,Nb,2.5,kg,China,India,sea,720,2.5
+Shim Coils,Ti,1.5,kg,China,India,sea,8,1.5
+Shim Coils,Epoxy resin,4,L,China,India,sea,4.6,4.6
+Shim Coils,ABS,2,kg,China,India,sea,0.405,2.0
+RF Coils,Cu,10,kg,China,India,sea,7.5,10.0
+RF Coils,Al,1,kg,China,India,sea,2.057142857,1.0
+RF Coils,Nb,0.8,kg,China,India,sea,720,0.8
+RF Coils,Capacitor,2,unit,China,India,sea,0.466666667,0.06
+RF Coils,Fibre Glass,5,kg,China,India,sea,1.188,5.0
+RF Coils,Epoxy resin,3,L,China,India,sea,4.6,3.45
+RF Coils,ABS,2,kg,China,India,sea,0.405,2.0
+RF Coils,GaAs,0.5,g,China,India,sea,25.6,0.0005
+RF Coils,Rn-316,0.2,kg,China,India,sea,3.558333333,0.2
+Gradient Coil,Cu,50,kg,China,India,sea,7.5,50.0
+Gradient Coil,Epoxy resin,3,L,China,India,sea,4.6,3.45
+Gradient Coil,Rn-316,2,kg,China,India,sea,3.558333333,2.0
+Gradient Coil,Deionized water,20,L,China,India,sea,0.54,20.0
+Patient Table,Al,2,kg,China,India,sea,2.057142857,2.0
+Patient Table,Ti,3,kg,China,India,sea,8,3.0
+Patient Table,Plastic,1,kg,China,India,sea,1.32,1.0
+Patient Table,Polypropylene,10,kg,China,India,sea,1.26,10.0
+Patient Table,Non Magnetic Motor,1,unit,China,India,sea,345,2.5
+Patient Table,Silicon gel,2,L,China,India,sea,9,1.94
+Patient Table,Fibre optic wire,1,m,China,India,sea,1.4,0.027
+Patient Table,PET,2,m2,China,India,sea,6,0.4
+Patient Table,Anti Bacterial vinyl,1,m2,China,India,sea,3.2,0.3
+PDU,Cu,3,kg,China,India,sea,7.5,3.0
+PDU,Al,2,kg,China,India,sea,2.057142857,2.0
+PDU,Capacitor,2,unit,China,India,sea,0.466666667,0.06
+PDU,Teflon,1,m,China,India,sea,0.96,0.04
+PDU,Kapton Tape,0.5,m,China,India,sea,0.36,0.01
+PDU,Plastic,1,kg,China,India,sea,1.32,1.0
+PDU,Lion battery,2,unit,China,India,sea,45,1.3
+PDU,Brass,1,kg,China,India,sea,6.5,1.0
+PDU,Inductor,2,unit,China,India,sea,0.96,0.2
+Gradient Amplifier,Cu,2,kg,China,India,sea,7.5,2.0
+Gradient Amplifier,Al,2,kg,China,India,sea,2.057142857,2.0
+Gradient Amplifier,Rn-316,2,kg,China,India,sea,3.558333333,2.0
+Gradient Amplifier,Mosfets,6,unit,China,India,sea,14,0.036
+Gradient Amplifier,FGA,1,unit,China,India,sea,165,0.1
+Gradient Amplifier,Lc Filters,1,unit,China,India,sea,2.3,0.1
+RF Amplifier,Cu,2,kg,China,India,sea,7.5,2.0
+RF Amplifier,Al,1.5,kg,China,India,sea,2.057142857,1.5
+RF Amplifier,LDMOS,3,unit,China,India,sea,190,0.018
+RF Amplifier,GAN,2,unit,China,India,sea,200,0.012
+RF Amplifier,SiGe BJTs,1,unit,China,India,sea,60,0.006
+RF Amplifier,VSWR,1,unit,China,India,sea,42,0.2
+RF Amplifier,RF Coaxial,8,m,China,India,sea,4,1.6
+RF Receiver Assembly,Cu,8,kg,China,India,sea,7.5,8.0
+RF Receiver Assembly,Al,4,kg,China,India,sea,2.057142857,4.0
+RF Receiver Assembly,Epoxy resin,1,L,China,India,sea,4.6,1.15
+RF Receiver Assembly,ABS,2,kg,China,India,sea,0.405,2.0
+RF Receiver Assembly,Teflon,3,m,China,India,sea,0.96,0.12
+RF Receiver Assembly,Kapton Tape,20,m,China,India,sea,0.36,0.4
+RF Receiver Assembly,Fibre optic wire,10,m,China,India,sea,1.4,0.27
+RF Receiver Assembly,SiGe Trans,8,unit,China,India,sea,5.833333333,0.048
+Image Reconstruction Computer,Cu,5,kg,China,India,sea,7.5,5.0
+Image Reconstruction Computer,Al,6,kg,China,India,sea,2.057142857,6.0
+Image Reconstruction Computer,Capacitor,20,unit,China,India,sea,0.466666667,0.6
+Image Reconstruction Computer,Epoxy resin,1,L,China,India,sea,4.6,1.15
+Image Reconstruction Computer,ABS,2,kg,China,India,sea,0.405,2.0
+Image Reconstruction Computer,Kapton Tape,10,m,China,India,sea,0.36,0.2
+Image Reconstruction Computer,Silicon gel,0.12,L,China,India,sea,9,0.1164
+Image Reconstruction Computer,Fibre optic wire,5,m,China,India,sea,1.4,0.135
+Image Reconstruction Computer,Gold,6,g,China,India,sea,52,0.006
+Peripheral Devices,Cu,4,kg,China,India,sea,7.5,4.0
+Peripheral Devices,Al,2,kg,China,India,sea,2.057142857,2.0
+Peripheral Devices,ABS,4,kg,China,India,sea,0.405,4.0
+Peripheral Devices,Polypropylene,2,kg,China,India,sea,1.26,2.0
+Peripheral Devices,LEDs,1,unit,China,India,sea,0.35,0.0035
+Peripheral Devices,Lcds Monitor,3,unit,China,India,sea,300,3.6
+Peripheral Devices,Optical isolator,1,unit,China,India,sea,16,0.15
+MRI Safety System,Cu,5,kg,China,India,sea,7.5,5.0
+MRI Safety System,Al,4,kg,China,India,sea,2.057142857,4.0
+MRI Safety System,ABS,2,kg,China,India,sea,0.405,2.0
+MRI Safety System,Rn-316,6,kg,China,India,sea,3.558333333,6.0
+MRI Safety System,Kapton Tape,2,m,China,India,sea,0.36,0.04
+MRI Safety System,LEDs,2,unit,China,India,sea,0.35,0.007
+MRI Safety System,Brass,3,kg,China,India,sea,6.5,3.0
+RF Shielding,Cu,7,kg,China,India,sea,7.5,7.0
+RF Shielding,Al,4,kg,China,India,sea,2.057142857,4.0
+RF Shielding,Rn-316,5,kg,China,India,sea,3.558333333,5.0
+RF Shielding,Plastic,3,kg,China,India,sea,1.32,3.0
+RF Shielding,Brass,3,kg,China,India,sea,6.5,3.0
+RF Shielding,Rubber,6,kg,China,India,sea,5,6.0
+RF Shielding,Galvanized steel,6,kg,China,India,sea,1.2,6.0
+(final assembly),Magnets,1,unit,China,India,sea,42000,3500.0
+(final assembly),Liquid helium,200,L,China,India,air,10.4,25.0

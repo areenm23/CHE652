@@ -1,0 +1,17 @@
+scenario,status,proven_optimal,seconds,total_usd,per_machine_usd,purchase_usd,freight_usd,packaging_usd,duty_usd,labour_usd,assembly_setup_usd,assembly,part_sites,n_source_countries,top_sources,india_value_share,intl_kg_per_machine,air_share_of_intl_kg,lead_days,delivery_mode
+assemble in UK,Optimal,True,4.9,155970.66,155970.66,61898.31,210.56,2170.43,35663.4,34907.96,21120.0,UK,India Indonesia,5,Japan 83%; India 13%; UK 4%; China 0%,0.126,7672.0,0.0,52.75,sea
+assemble in USA,Optimal,True,2.3,139618.46,139618.46,61902.07,367.47,2171.03,24368.52,34809.36,16000.0,USA,India Indonesia,5,Japan 83%; India 13%; Canada 4%; Indonesia 0%,0.1261,7697.0,0.0032,62.63,sea
+assemble in Germany,Optimal,True,3.3,159931.01,159931.01,61833.56,202.98,2170.43,36275.78,39208.26,20240.0,Germany,India Indonesia,5,Japan 83%; India 13%; Germany 4%; China 0%,0.1258,7672.0,0.0,51.56,sea
+assemble in Saudi Arabia,Optimal,True,16.3,138613.45,138613.45,61361.88,484.11,2172.93,32329.02,19385.51,22880.0,Saudi Arabia,India Indonesia,4,Japan 83%; India 17%; China 0%; Indonesia 0%,0.1654,7697.0,0.0032,32.27,sea
+assemble in China,Optimal,True,6.1,115980.87,115980.87,65985.28,236.56,2172.93,20082.99,16943.1,10560.0,China,India Indonesia,3,China 82%; India 18%; Indonesia 0%,0.1784,4197.0,0.006,23.11,sea
+assemble in Australia,Optimal,True,2.6,154377.69,154377.69,61784.32,91.83,2170.43,30738.14,37592.96,22000.0,Australia,India Indonesia,5,Japan 83%; India 13%; Australia 4%; China 0%,0.126,7672.0,0.0,29.18,sea
+assemble in India,Optimal,True,3.5,86658.3,86658.3,67158.13,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+assemble in Brazil,Optimal,True,35.9,128426.75,128426.75,62675.9,272.5,2172.93,37495.41,13490.01,12320.0,Brazil,India Indonesia,5,Japan 83%; India 13%; Brazil 4%; Indonesia 0%,0.1255,7671.6,0.0,66.68,sea
+assemble in Kazakhstan,Optimal,True,5.7,148841.02,148841.02,61423.83,34851.96,2172.73,28154.45,10798.05,11440.0,Kazakhstan,Indonesia Kazakhstan,5,Japan 83%; India 16%; Australia 0%; China 0%,0.1595,7780.82,0.4913,23.01,air
+assemble in Canada,Optimal,True,2.8,145679.2,145679.2,61903.39,180.39,2170.43,27573.63,36251.36,17600.0,Canada,India Indonesia,5,Japan 83%; India 13%; Canada 4%; China 0%,0.1259,7672.0,0.0,52.27,sea
+assemble in Chile,Optimal,True,21.7,126364.5,126364.5,62125.01,237.6,2172.93,33737.65,14891.31,13200.0,Chile,India Indonesia,5,Japan 83%; India 13%; Chile 4%; China 0%,0.1261,7672.0,0.0,58.58,sea
+assemble in Peru,Optimal,True,19.2,113704.52,113704.52,61974.49,233.15,2172.93,28218.4,11425.56,9680.0,Peru,India Indonesia,5,Japan 83%; India 13%; Peru 4%; China 0%,0.1261,7672.0,0.0,58.82,sea
+assemble in Mexico,Optimal,True,9.3,121482.51,121482.51,62250.25,228.06,2172.93,28012.71,14738.56,14080.0,Mexico,India Indonesia,5,Japan 83%; India 13%; Mexico 4%; China 0%,0.1258,7672.0,0.0,57.51,sea
+assemble in Indonesia,Optimal,True,5.0,104167.9,104167.9,61780.53,49.62,2173.53,23095.66,9148.55,7920.0,Indonesia,Indonesia,4,Japan 83%; India 13%; Indonesia 4%; China 0%,0.1262,7551.81,0.0,16.3,sea
+assemble in Japan,Optimal,True,3.5,132837.76,132837.76,61862.33,41.12,2170.43,23331.32,26952.56,18480.0,Japan,India Indonesia,4,Japan 87%; India 13%; China 0%; Indonesia 0%,0.1256,4172.0,0.0,27.01,sea
+assemble in South Korea,Optimal,True,3.8,130285.39,130285.39,61361.88,413.91,2172.93,26924.61,22692.06,16720.0,South Korea,India Indonesia,4,Japan 83%; India 17%; China 0%; Indonesia 0%,0.1654,7697.0,0.0032,26.21,sea

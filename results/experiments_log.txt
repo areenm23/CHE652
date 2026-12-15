@@ -1,0 +1,104 @@
+
+=== sites: Cost if final assembly were forced into each country (everything else re-optimised).
+  [sites] assemble in UK                           Optimal      155,970.66  UK 4.9s
+  [sites] assemble in USA                          Optimal      139,618.46  USA 2.3s
+  [sites] assemble in Germany                      Optimal      159,931.01  Germany 3.3s
+  [sites] assemble in Saudi Arabia                 Optimal      138,613.45  Saudi Arabia 16.3s
+  [sites] assemble in China                        Optimal      115,980.87  China 6.1s
+  [sites] assemble in Australia                    Optimal      154,377.69  Australia 2.6s
+  [sites] assemble in India                        Optimal       86,658.30  India 3.5s
+  [sites] assemble in Brazil                       Optimal      128,426.75  Brazil 35.9s
+  [sites] assemble in Kazakhstan                   Optimal      148,841.02  Kazakhstan 5.7s
+  [sites] assemble in Canada                       Optimal      145,679.20  Canada 2.8s
+  [sites] assemble in Chile                        Optimal      126,364.50  Chile 21.7s
+  [sites] assemble in Peru                         Optimal      113,704.52  Peru 19.2s
+  [sites] assemble in Mexico                       Optimal      121,482.51  Mexico 9.3s
+  [sites] assemble in Indonesia                    Optimal      104,167.90  Indonesia 5.0s
+  [sites] assemble in Japan                        Optimal      132,837.76  Japan 3.5s
+  [sites] assemble in South Korea                  Optimal      130,285.39  South Korea 3.8s
+
+=== market: Deliver the machines to a different market.
+  [market] market India                             Optimal       86,658.30  India 5.6s
+  [market] market USA                               Optimal       86,783.46  India 6.3s
+  [market] market Germany                           Optimal       99,201.73  Indonesia 6.7s
+  [market] market China                             Optimal       95,259.98  Indonesia 26.0s
+  [market] market Japan                             Optimal       93,344.63  Indonesia 6.9s
+  [market] market Brazil                            Optimal      108,487.15  Indonesia 33.6s
+
+=== risk: India is the only country with risk factor 0 in the data. Give it a risk premium.
+  [risk] India risk uplift 1.0                    Optimal       86,658.30  India 5.3s
+  [risk] India risk uplift 1.05                   Optimal       89,865.47  India 5.9s
+  [risk] India risk uplift 1.1                    Optimal       93,072.64  India 5.8s
+  [risk] India risk uplift 1.15                   Optimal       94,617.76  India 4.9s
+  [risk] India risk uplift 1.2132                 Optimal       95,195.53  India 5.4s
+  [risk] India risk uplift 1.25                   Optimal       95,531.48  India 5.3s
+  [risk] India risk uplift 1.3                    Optimal       95,987.93  India 5.1s
+  [risk] India risk uplift 1.35                   Optimal       96,443.76  India 5.2s
+
+=== disruption: Supplier / site outages.
+  [disruption] none                                     Optimal       86,658.30  India 4.6s
+  [disruption] no Indian suppliers                      Optimal       97,519.09  India 15.3s
+  [disruption] no Indian factories or assembly          Optimal      104,167.90  Indonesia 3.2s
+  [disruption] India fully unavailable (still the market) Optimal      104,898.07  Indonesia 2.5s
+  [disruption] no Chinese suppliers                     Optimal       86,658.30  India 2.5s
+  [disruption] no Indian or Chinese suppliers           Optimal       97,555.80  India 3.7s
+
+=== leadtime: Cost vs delivery-time limit when India cannot supply components, so goods must move.
+  [leadtime] workbook air rate | limit None           Optimal       97,519.09  India 15.9s
+  [leadtime] workbook air rate | limit 30             Optimal       97,519.09  India 57.2s
+  [leadtime] workbook air rate | limit 25             Optimal       97,519.09  India 108.6s
+  [leadtime] workbook air rate | limit 20             Optimal       97,603.33  India 46.8s
+  [leadtime] workbook air rate | limit 16             Optimal       97,603.33  India 45.6s
+  [leadtime] workbook air rate | limit 14             Optimal       97,603.33  India 34.2s
+  [leadtime] workbook air rate | limit 12             Optimal       97,607.67  India 49.6s
+  [leadtime] workbook air rate | limit 10             Optimal      101,152.29  India 41.0s
+  [leadtime] workbook air rate | limit 8              Optimal      124,661.76  India 25.7s
+  [leadtime] workbook air rate | limit 6              Optimal      132,424.64  India 24.4s
+  [leadtime] workbook air rate | limit 5              Optimal      132,424.64  India 22.3s
+  [leadtime] workbook air rate | limit 4              Optimal      132,424.64  India 29.7s
+  [leadtime] market-like air rate | limit None        Optimal       97,346.59  India 16.6s
+  [leadtime] market-like air rate | limit 30          Optimal       97,346.59  India 27.9s
+  [leadtime] market-like air rate | limit 25          Not Solved          nan   1092.1s
+  [leadtime] market-like air rate | limit 20          Optimal       97,359.41  India 45.2s
+  [leadtime] market-like air rate | limit 16          Optimal       97,359.41  India 41.4s
+  [leadtime] market-like air rate | limit 14          Optimal       97,359.41  India 34.9s
+  [leadtime] market-like air rate | limit 12          Optimal       97,363.75  India 52.0s
+  [leadtime] market-like air rate | limit 10          Optimal      100,908.37  India 42.1s
+  [leadtime] market-like air rate | limit 8           Optimal      104,920.37  India 26.3s
+  [leadtime] market-like air rate | limit 6           Optimal      106,145.80  India 35.0s
+  [leadtime] market-like air rate | limit 5           Optimal      106,145.80  India 41.4s
+  [leadtime] market-like air rate | limit 4           Optimal      106,145.80  India 55.1s
+
+=== tornado: One parameter at a time, -20% and +20%, on the base case and on the
+  [tornado] base | reference                         Optimal       86,658.30  India 6.3s
+  [tornado] base | price_scale x0.8                  Optimal       73,226.67  India 7.5s
+  [tornado] base | price_scale x1.2                  Optimal      100,089.92  India 5.9s
+  [tornado] base | wage_scale x0.8                   Optimal       84,600.97  India 6.5s
+  [tornado] base | wage_scale x1.2                   Optimal       88,715.63  India 5.4s
+  [tornado] base | duty_scale x0.8                   Optimal       86,658.30  India 5.8s
+  [tornado] base | duty_scale x1.2                   Optimal       86,658.30  India 5.6s
+  [tornado] base | setup_scale x0.8                  Optimal       85,250.30  India 5.0s
+  [tornado] base | setup_scale x1.2                  Optimal       88,066.30  India 4.9s
+  [tornado] base | air_rate x0.8                     Optimal       86,658.30  India 5.0s
+  [tornado] base | air_rate x1.2                     Optimal       86,658.30  India 5.0s
+  [tornado] base | sea_rate x0.8                     Optimal       86,658.30  India 6.0s
+  [tornado] base | sea_rate x1.2                     Optimal       86,658.30  India 5.8s
+  [tornado] no Indian suppliers | reference          Optimal       97,519.09  India 20.6s
+  [tornado] no Indian suppliers | price_scale x0.8   Optimal       81,962.89  India 27.4s
+  [tornado] no Indian suppliers | price_scale x1.2   Optimal      113,075.29  India 34.3s
+  [tornado] no Indian suppliers | wage_scale x0.8    Optimal       95,461.76  India 28.0s
+  [tornado] no Indian suppliers | wage_scale x1.2    Optimal       99,576.41  India 25.2s
+  [tornado] no Indian suppliers | duty_scale x0.8    Optimal       94,554.32  India 11.1s
+  [tornado] no Indian suppliers | duty_scale x1.2    Optimal      100,482.03  India 31.1s
+  [tornado] no Indian suppliers | setup_scale x0.8   Optimal       96,111.09  India 39.0s
+  [tornado] no Indian suppliers | setup_scale x1.2   Optimal       98,927.09  India 28.1s
+  [tornado] no Indian suppliers | air_rate x0.8      Optimal       97,478.84  India 42.1s
+  [tornado] no Indian suppliers | air_rate x1.2      Optimal       97,559.34  India 29.7s
+  [tornado] no Indian suppliers | sea_rate x0.8      Optimal       97,511.53  India 18.6s
+  [tornado] no Indian suppliers | sea_rate x1.2      Optimal       97,526.65  India 25.1s
+
+=== volume: Machines built with the same network: the assembly setup cost is shared.
+  [volume] 1 machines                               Optimal       86,658.30  India 7.9s
+  [volume] 5 machines                               Optimal       81,026.30  India 8.0s
+  [volume] 20 machines                              Optimal       79,970.30  India 9.1s
+  [volume] 100 machines                             Optimal       79,688.70  India 8.7s

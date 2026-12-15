@@ -1,0 +1,90 @@
+part,component,qty_per_machine,unit,bought_in,made_in,mode,unit_price_usd,kg_per_machine
+Shim Coils,Cu,15,kg,India,India,local,7.8,15.0
+Shim Coils,Nb,2.5,kg,India,India,local,741,2.5
+Shim Coils,Ti,1.5,kg,India,India,local,8.5,1.5
+Shim Coils,Epoxy resin,4,L,India,India,local,4.8,4.6
+Shim Coils,ABS,2,kg,India,India,local,0.4275,2.0
+RF Coils,Cu,10,kg,India,India,local,7.8,10.0
+RF Coils,Al,1,kg,India,India,local,2.257142857,1.0
+RF Coils,Nb,0.8,kg,India,India,local,741,0.8
+RF Coils,Capacitor,2,unit,India,India,local,0.6,0.06
+RF Coils,Fibre Glass,5,kg,India,India,local,1.32,5.0
+RF Coils,Epoxy resin,3,L,India,India,local,4.8,3.45
+RF Coils,ABS,2,kg,India,India,local,0.4275,2.0
+RF Coils,GaAs,0.5,g,India,India,local,27.2,0.0005
+RF Coils,Rn-316,0.2,kg,India,India,local,3.733333333,0.2
+Gradient Coil,Cu,50,kg,India,India,local,7.8,50.0
+Gradient Coil,Epoxy resin,3,L,India,India,local,4.8,3.45
+Gradient Coil,Rn-316,2,kg,India,India,local,3.733333333,2.0
+Gradient Coil,Deionized water,20,L,India,India,local,0.63,20.0
+Patient Table,Al,2,kg,India,India,local,2.257142857,2.0
+Patient Table,Ti,3,kg,India,India,local,8.5,3.0
+Patient Table,Plastic,1,kg,India,India,local,1.406,1.0
+Patient Table,Polypropylene,10,kg,India,India,local,1.353333333,10.0
+Patient Table,Non Magnetic Motor,1,unit,India,India,local,355,2.5
+Patient Table,Silicon gel,2,L,India,India,local,9.6,1.94
+Patient Table,Fibre optic wire,1,m,India,India,local,1.5,0.027
+Patient Table,PET,2,m2,India,India,local,6.25,0.4
+Patient Table,Anti Bacterial vinyl,1,m2,India,India,local,3.4,0.3
+PDU,Cu,3,kg,India,India,local,7.8,3.0
+PDU,Al,2,kg,India,India,local,2.257142857,2.0
+PDU,Capacitor,2,unit,India,India,local,0.6,0.06
+PDU,Teflon,1,m,India,India,local,1.02,0.04
+PDU,Kapton Tape,0.5,m,India,India,local,0.39,0.01
+PDU,Plastic,1,kg,India,India,local,1.406,1.0
+PDU,Lion battery,2,unit,India,India,local,47.5,1.3
+PDU,Brass,1,kg,India,India,local,6.75,1.0
+PDU,Inductor,2,unit,India,India,local,1,0.2
+Gradient Amplifier,Cu,2,kg,India,India,local,7.8,2.0
+Gradient Amplifier,Al,2,kg,India,India,local,2.257142857,2.0
+Gradient Amplifier,Rn-316,2,kg,India,India,local,3.733333333,2.0
+Gradient Amplifier,Mosfets,6,unit,India,India,local,15,0.036
+Gradient Amplifier,FGA,1,unit,India,India,local,175,0.1
+Gradient Amplifier,Lc Filters,1,unit,India,India,local,2.5,0.1
+RF Amplifier,Cu,2,kg,India,India,local,7.8,2.0
+RF Amplifier,Al,1.5,kg,India,India,local,2.257142857,1.5
+RF Amplifier,LDMOS,3,unit,India,India,local,200,0.018
+RF Amplifier,GAN,2,unit,India,India,local,210,0.012
+RF Amplifier,SiGe BJTs,1,unit,India,India,local,65,0.006
+RF Amplifier,VSWR,1,unit,India,India,local,45,0.2
+RF Amplifier,RF Coaxial,8,m,India,India,local,4.333333333,1.6
+RF Receiver Assembly,Cu,8,kg,India,India,local,7.8,8.0
+RF Receiver Assembly,Al,4,kg,India,India,local,2.257142857,4.0
+RF Receiver Assembly,Epoxy resin,1,L,India,India,local,4.8,1.15
+RF Receiver Assembly,ABS,2,kg,India,India,local,0.4275,2.0
+RF Receiver Assembly,Teflon,3,m,India,India,local,1.02,0.12
+RF Receiver Assembly,Kapton Tape,20,m,India,India,local,0.39,0.4
+RF Receiver Assembly,Fibre optic wire,10,m,India,India,local,1.5,0.27
+RF Receiver Assembly,SiGe Trans,8,unit,India,India,local,6.333333333,0.048
+Image Reconstruction Computer,Cu,5,kg,India,India,local,7.8,5.0
+Image Reconstruction Computer,Al,6,kg,India,India,local,2.257142857,6.0
+Image Reconstruction Computer,Capacitor,20,unit,India,India,local,0.6,0.6
+Image Reconstruction Computer,Epoxy resin,1,L,India,India,local,4.8,1.15
+Image Reconstruction Computer,ABS,2,kg,India,India,local,0.4275,2.0
+Image Reconstruction Computer,Kapton Tape,10,m,India,India,local,0.39,0.2
+Image Reconstruction Computer,Silicon gel,0.12,L,India,India,local,9.6,0.1164
+Image Reconstruction Computer,Fibre optic wire,5,m,India,India,local,1.5,0.135
+Image Reconstruction Computer,Gold,6,g,India,India,local,55,0.006
+Peripheral Devices,Cu,4,kg,India,India,local,7.8,4.0
+Peripheral Devices,Al,2,kg,India,India,local,2.257142857,2.0
+Peripheral Devices,ABS,4,kg,India,India,local,0.4275,4.0
+Peripheral Devices,Polypropylene,2,kg,India,India,local,1.353333333,2.0
+Peripheral Devices,LEDs,1,unit,India,India,local,0.38,0.0035
+Peripheral Devices,Lcds Monitor,3,unit,India,India,local,310,3.6
+Peripheral Devices,Optical isolator,1,unit,India,India,local,17,0.15
+MRI Safety System,Cu,5,kg,India,India,local,7.8,5.0
+MRI Safety System,Al,4,kg,India,India,local,2.257142857,4.0
+MRI Safety System,ABS,2,kg,India,India,local,0.4275,2.0
+MRI Safety System,Rn-316,6,kg,India,India,local,3.733333333,6.0
+MRI Safety System,Kapton Tape,2,m,India,India,local,0.39,0.04
+MRI Safety System,LEDs,2,unit,India,India,local,0.38,0.007
+MRI Safety System,Brass,3,kg,India,India,local,6.75,3.0
+RF Shielding,Cu,7,kg,India,India,local,7.8,7.0
+RF Shielding,Al,4,kg,India,India,local,2.257142857,4.0
+RF Shielding,Rn-316,5,kg,India,India,local,3.733333333,5.0
+RF Shielding,Plastic,3,kg,India,India,local,1.406,3.0
+RF Shielding,Brass,3,kg,India,India,local,6.75,3.0
+RF Shielding,Rubber,6,kg,India,India,local,5.666666667,6.0
+RF Shielding,Galvanized steel,6,kg,India,India,local,1.28,6.0
+(final assembly),Magnets,1,unit,India,India,local,55000,3500.0
+(final assembly),Liquid helium,200,L,India,India,local,10.8,25.0

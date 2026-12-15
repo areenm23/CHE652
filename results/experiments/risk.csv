@@ -1,0 +1,9 @@
+scenario,status,proven_optimal,seconds,total_usd,per_machine_usd,purchase_usd,freight_usd,packaging_usd,duty_usd,labour_usd,assembly_setup_usd,assembly,part_sites,n_source_countries,top_sources,india_value_share,lines_bought_outside_india,n_lines,magnet_from,intl_kg_per_machine,air_share_of_intl_kg,lead_days,delivery_mode
+India risk uplift 1.0,Optimal,True,5.6,86658.3,86658.3,67158.13,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0,89,India,0.0,0.0,0.0,local
+India risk uplift 1.05,Optimal,True,7.2,89865.47,89865.47,70365.3,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0,89,India,0.0,0.0,0.0,local
+India risk uplift 1.1,Optimal,True,6.7,93072.64,93072.64,73572.47,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0,89,India,0.0,0.0,0.0,local
+India risk uplift 1.15,Optimal,True,6.1,94617.76,94617.76,62731.44,35.15,2173.53,12351.0,10286.64,7040.0,India,India,2,Japan 83%; India 17%,0.1658,1,89,Japan,3500.0,0.0,10.71,local
+India risk uplift 1.2132,Optimal,True,6.3,95195.53,95195.53,63306.2,35.16,2173.53,12354.01,10286.64,7040.0,India,India,3,Japan 83%; India 17%; China 0%,0.1656,4,89,Japan,3500.72,0.0,10.71,local
+India risk uplift 1.25,Optimal,True,6.6,95531.48,95531.48,63642.14,35.16,2173.53,12354.01,10286.64,7040.0,India,India,3,Japan 83%; India 17%; China 0%,0.1656,4,89,Japan,3500.72,0.0,10.71,local
+India risk uplift 1.3,Optimal,True,5.5,95987.93,95987.93,64098.59,35.16,2173.53,12354.01,10286.64,7040.0,India,India,3,Japan 83%; India 17%; China 0%,0.1656,4,89,Japan,3500.72,0.0,10.71,local
+India risk uplift 1.35,Optimal,True,5.6,96443.76,96443.76,64551.95,35.33,2172.93,12356.91,10286.64,7040.0,India,India,3,Japan 83%; India 17%; China 0%,0.1653,5,89,Japan,3520.72,0.0,10.71,local
