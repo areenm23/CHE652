@@ -1,0 +1,16 @@
+Updated data (CHE652_DATA=2025), mip_gap 1e-4, every plan re-checked by report.check. USD per machine.
+Run 2026-12-15.
+
+base (India market)                   147,290 asm=India     parts=['India'] magnet=('China', 'sea') lines={'India': 46, 'China': 37, 'Chile': 2, 'UK': 2} duty=5,546
+assembly forced Indonesia             152,895 asm=Indonesia parts=['Indonesia'] magnet=('China', 'sea') lines={'China': 74, 'UK': 5, 'Indonesia': 5, 'Chile': 3} duty=17,221   (+3.8%)
+assembly forced China                 156,524 asm=China     parts=['China', 'Indonesia', 'Peru'] magnet=('China', 'local') lines={'China': 76, 'UK': 4, 'Indonesia': 4, 'Chile': 3} duty=10,760   (+6.3%)
+assembly forced Mexico                166,161 asm=Mexico    parts=['Indonesia', 'Peru'] magnet=('China', 'sea') lines={'China': 74, 'UK': 5, 'Chile': 4, 'Indonesia': 4} duty=17,833   (+12.8%)
+assembly forced Japan                 177,411 asm=Japan     parts=['Indonesia', 'Peru'] magnet=('China', 'sea') lines={'China': 74, 'UK': 5, 'Chile': 4, 'Indonesia': 4} duty=13,539   (+20.5%)
+market USA                            142,684 asm=Peru      parts=['Indonesia', 'Peru'] magnet=('China', 'sea') lines={'China': 68, 'Chile': 8, 'UK': 7, 'Indonesia': 4} duty=2,731
+market Germany                        142,835 asm=Peru      parts=['Indonesia', 'Peru'] magnet=('China', 'sea') lines={'China': 68, 'Chile': 8, 'UK': 7, 'Indonesia': 4} duty=2,731
+market Japan                          142,963 asm=Peru      parts=['Indonesia', 'Peru'] magnet=('China', 'sea') lines={'China': 70, 'UK': 7, 'Chile': 6, 'Indonesia': 4} duty=2,728
+market Brazil                         142,606 asm=Peru      parts=['Indonesia', 'Peru'] magnet=('China', 'sea') lines={'China': 68, 'Chile': 8, 'UK': 7, 'Indonesia': 4} duty=2,731
+risk 0% per OECD category             133,798 asm=India     parts=['India'] magnet=('China', 'sea') lines={'India': 82, 'China': 5} duty=5,467
+risk 3% per OECD category             141,900 asm=India     parts=['India'] magnet=('China', 'sea') lines={'India': 60, 'China': 26, 'Chile': 1} duty=5,496
+risk 5% per OECD category (= base)    147,290
+risk 8% per OECD category             151,881 asm=India     parts=['India'] magnet=('Japan', 'sea') lines={'China': 41, 'UK': 19, 'Australia': 13, 'Chile': 8, 'India': 6} duty=14,419

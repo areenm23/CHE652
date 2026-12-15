@@ -11,8 +11,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-OUT = "results/figures"
-EXP = "results/experiments"
+VERSION = os.environ.get("CHE652_DATA", "workbook")
+ROOT = "results" if VERSION == "workbook" else f"results_{VERSION}"
+OUT = f"{ROOT}/figures"
+EXP = f"{ROOT}/experiments"
 S1, S2, GREY = "#257de0", "#f47230", "#c9c9c9"   # categorical slots 1-2, neutral
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 
@@ -40,8 +42,8 @@ def money(x):
 def cost_breakdown():
     keys = ["purchase", "labour", "assembly_setup", "packaging", "freight", "duty"]
     labels = ["Purchase", "Labour", "Assembly setup", "Packaging", "Freight", "Import duty"]
-    best = json.load(open("results/baseline/summary.json"))["cost_breakdown_usd"]
-    rot = json.load(open("results/rule_of_thumb/summary.json"))["cost_breakdown_usd"]
+    best = json.load(open(f"{ROOT}/baseline/summary.json"))["cost_breakdown_usd"]
+    rot = json.load(open(f"{ROOT}/rule_of_thumb/summary.json"))["cost_breakdown_usd"]
     fig, ax = plt.subplots(figsize=(7.5, 3.8))
     y = range(len(keys))
     h = 0.38
@@ -88,7 +90,9 @@ def leadtime():
     rs = rows("leadtime")
     fig, ax = plt.subplots(figsize=(7.5, 4))
     no_limit_x = 34
-    for tag, color in (("workbook air rate", S1), ("market-like air rate", S2)):
+    tags = ((("updated air rate", S1), ("workbook air rate", S2)) if VERSION == "2025"
+            else (("workbook air rate", S1), ("market-like air rate", S2)))
+    for tag, color in tags:
         pts = []
         for r in rs:
             if not r["scenario"].startswith(tag) or not ok(r):
@@ -98,7 +102,8 @@ def leadtime():
             pts.append((x, float(r["per_machine_usd"])))
         pts.sort()
         label = {"workbook air rate": "Air at $0.0035/kg/km (workbook)",
-                 "market-like air rate": "Air at $0.0005/kg/km (market-like)"}[tag]
+                 "market-like air rate": "Air at $0.0005/kg/km (market-like)",
+                 "updated air rate": "Air at $0.0005/kg/km (updated data)"}[tag]
         ax.plot([p[0] for p in pts], [p[1] for p in pts], color=color, lw=2, marker="o", ms=5,
                 label=label)
     xt = [4, 6, 8, 10, 12, 14, 16, 20, 25, 30, no_limit_x]
@@ -107,13 +112,36 @@ def leadtime():
     ax.set_ylabel("USD per machine")
     ax.yaxis.set_major_formatter(lambda v, _: money(v))
     ax.legend(loc="upper right")
-    ax.set_title("Speed costs money: Indian suppliers unavailable, so components must travel",
+    ax.set_title("Cost against the delivery-time limit" if VERSION == "2025" else
+                 "Speed costs money: Indian suppliers unavailable, so components must travel",
                  loc="left", color=TEXT)
     fig.savefig(f"{OUT}/leadtime_tradeoff.png")
     plt.close(fig)
 
 
+def risk_2025():
+    rs = [r for r in rows("risk") if ok(r)]
+    x = [float(r["scenario"].split()[-1]) for r in rs]
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(7.5, 5), sharex=True)
+    a1.plot(x, [float(r["per_machine_usd"]) for r in rs], color=S1, lw=2, marker="o", ms=5)
+    a1.set_ylabel("USD per machine")
+    a1.yaxis.set_major_formatter(lambda v, _: money(v))
+    n = int(rs[0]["n_lines"])
+    a2.plot(x, [n - int(r["lines_bought_outside_india"]) for r in rs], color=S1, lw=2, marker="o", ms=5)
+    a2.set_ylabel(f"order lines bought\nin India (of {n})")
+    a2.set_ylim(-1, n + 2)
+    a2.set_xlabel("Risk premium per OECD risk category, % (updated data uses 5)")
+    for a in (a1, a2):
+        a.axvline(5, color=TEXT2, lw=1, ls="--")
+    a1.set_title("Cost and Indian sourcing as country risk is weighted more heavily",
+                 loc="left", color=TEXT)
+    fig.savefig(f"{OUT}/risk_premium.png")
+    plt.close(fig)
+
+
 def risk():
+    if VERSION == "2025":
+        return risk_2025()
     rs = [r for r in rows("risk") if ok(r)]
     x = [float(r["scenario"].split()[-1]) for r in rs]
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(7.5, 5), sharex=True)

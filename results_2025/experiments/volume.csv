@@ -1,0 +1,5 @@
+scenario,status,proven_optimal,seconds,total_usd,per_machine_usd,purchase_usd,freight_usd,packaging_usd,duty_usd,labour_usd,assembly_setup_usd,assembly,part_sites,n_source_countries,top_sources,india_value_share,lines_bought_outside_india,n_lines,magnet_from,intl_kg_per_machine,air_share_of_intl_kg,lead_days,delivery_mode
+1 machines,Optimal,True,11.4,147289.99,147289.99,121978.2,119.92,2319.07,5546.17,10286.64,7040.0,India,India,4,India 59%; China 41%; UK 0%; Chile 0%,0.5899,42,89,China,3566.67,0.0,27.64,local
+5 machines,Optimal,True,9.4,708289.94,141657.99,609890.99,599.61,11595.33,27730.84,51433.18,7040.0,India,India,4,India 59%; China 41%; UK 0%; Chile 0%,0.5899,42,89,China,3566.67,0.0,27.64,local
+20 machines,Optimal,True,13.0,2812039.76,140601.99,2439563.95,2398.45,46381.3,110923.36,205732.7,7040.0,India,India,4,India 59%; China 41%; UK 0%; Chile 0%,0.5899,42,89,China,3566.67,0.0,27.64,local
+100 machines,Optimal,True,13.4,14032038.81,140320.39,12197819.76,11992.24,231906.52,554616.79,1028663.5,7040.0,India,India,4,India 59%; China 41%; UK 0%; Chile 0%,0.5899,42,89,China,3566.67,0.0,27.64,local

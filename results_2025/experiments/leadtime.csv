@@ -1,0 +1,25 @@
+scenario,status,proven_optimal,seconds,total_usd,per_machine_usd,purchase_usd,freight_usd,packaging_usd,duty_usd,labour_usd,assembly_setup_usd,assembly,part_sites,n_source_countries,top_sources,india_value_share,lines_bought_outside_india,n_lines,magnet_from,intl_kg_per_machine,air_share_of_intl_kg,lead_days,delivery_mode
+updated air rate | limit None,Optimal,True,9.0,147289.99,147289.99,121978.2,119.92,2319.07,5546.17,10286.64,7040.0,India,India,4,India 59%; China 41%; UK 0%; Chile 0%,0.5899,42,89,China,3566.67,0.0,27.64,local
+updated air rate | limit 30,Optimal,True,18.7,147289.99,147289.99,121978.2,119.92,2319.07,5546.17,10286.64,7040.0,India,India,4,India 59%; China 41%; UK 0%; Chile 0%,0.5899,42,89,China,3566.67,0.0,27.64,local
+updated air rate | limit 25,Optimal,True,53.4,147290.75,147290.75,121980.63,119.85,2319.07,5544.58,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.59,41,89,China,3566.27,0.0,22.17,local
+updated air rate | limit 20,Optimal,True,33.1,147291.16,147291.16,121980.93,120.21,2319.07,5544.32,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.59,40,89,China,3566.07,0.0,9.67,local
+updated air rate | limit 16,Optimal,True,15.2,147291.16,147291.16,121980.93,120.21,2319.07,5544.32,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.59,40,89,China,3566.07,0.0,9.67,local
+updated air rate | limit 14,Optimal,True,32.8,147291.16,147291.16,121980.93,120.21,2319.07,5544.32,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.59,40,89,China,3566.07,0.0,9.67,local
+updated air rate | limit 12,Optimal,True,60.1,147291.16,147291.16,121980.93,120.21,2319.07,5544.32,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.59,40,89,China,3566.07,0.0,9.67,local
+updated air rate | limit 10,Optimal,True,36.5,147291.16,147291.16,121980.93,120.21,2319.07,5544.32,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.59,40,89,China,3566.07,0.0,9.67,local
+updated air rate | limit 8,Optimal,True,22.5,151207.22,151207.22,122017.98,4026.57,2319.78,5516.25,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.5922,12,89,China,3501.12,1.0,1.37,local
+updated air rate | limit 6,Optimal,True,34.6,151207.22,151207.22,122017.98,4026.57,2319.78,5516.25,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.5922,12,89,China,3501.12,1.0,1.37,local
+updated air rate | limit 5,Optimal,True,27.3,151207.22,151207.22,122017.98,4026.57,2319.78,5516.25,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.5922,12,89,China,3501.12,1.0,1.37,local
+updated air rate | limit 4,Optimal,True,29.0,151207.22,151207.22,122017.98,4026.57,2319.78,5516.25,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.5922,12,89,China,3501.12,1.0,1.37,local
+workbook air rate | limit None,Optimal,True,4.1,147289.99,147289.99,121978.2,119.92,2319.07,5546.17,10286.64,7040.0,India,India,4,India 59%; China 41%; UK 0%; Chile 0%,0.5899,42,89,China,3566.67,0.0,27.64,local
+workbook air rate | limit 30,Optimal,True,21.5,147289.99,147289.99,121978.2,119.92,2319.07,5546.17,10286.64,7040.0,India,India,4,India 59%; China 41%; UK 0%; Chile 0%,0.5899,42,89,China,3566.67,0.0,27.64,local
+workbook air rate | limit 25,Optimal,True,59.0,147290.75,147290.75,121980.63,119.85,2319.07,5544.58,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.59,41,89,China,3566.27,0.0,22.17,local
+workbook air rate | limit 20,Optimal,True,37.4,147293.53,147293.53,121980.93,122.58,2319.07,5544.32,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.59,40,89,China,3566.07,0.0,9.67,local
+workbook air rate | limit 16,Optimal,True,15.5,147293.53,147293.53,121980.93,122.58,2319.07,5544.32,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.59,40,89,China,3566.07,0.0,9.67,local
+workbook air rate | limit 14,Optimal,True,20.5,147293.53,147293.53,121980.93,122.58,2319.07,5544.32,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.59,40,89,China,3566.07,0.0,9.67,local
+workbook air rate | limit 12,Optimal,True,42.0,147293.53,147293.53,121980.93,122.58,2319.07,5544.32,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.59,40,89,China,3566.07,0.0,9.67,local
+workbook air rate | limit 10,Optimal,True,38.4,147293.53,147293.53,121980.93,122.58,2319.07,5544.32,10286.64,7040.0,India,India,3,India 59%; China 41%; UK 0%,0.59,40,89,China,3566.07,0.0,9.67,local
+workbook air rate | limit 8,Optimal,True,29.8,159766.82,159766.82,140067.71,3.49,2319.78,49.2,10286.64,7040.0,India,India,3,India 100%; China 0%; UK 0%,0.9968,5,89,India,0.19,1.0,1.37,local
+workbook air rate | limit 6,Optimal,True,43.4,159766.82,159766.82,140067.71,3.49,2319.78,49.2,10286.64,7040.0,India,India,3,India 100%; China 0%; UK 0%,0.9968,5,89,India,0.19,1.0,1.37,local
+workbook air rate | limit 5,Optimal,True,41.7,159766.82,159766.82,140067.71,3.49,2319.78,49.2,10286.64,7040.0,India,India,3,India 100%; China 0%; UK 0%,0.9968,5,89,India,0.19,1.0,1.37,local
+workbook air rate | limit 4,Optimal,True,35.0,159766.82,159766.82,140067.71,3.49,2319.78,49.2,10286.64,7040.0,India,India,3,India 100%; China 0%; UK 0%,0.9968,5,89,India,0.19,1.0,1.37,local

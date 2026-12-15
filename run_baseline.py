@@ -4,7 +4,8 @@ Solve the base case and compare it with a simple rule-of-thumb plan.
     python run_baseline.py
 
 Writes results/baseline/ and results/rule_of_thumb/ (sourcing.csv, parts.csv,
-summary.json, flows_sankey.html) and prints a short comparison.
+summary.json, flows_sankey.html) and prints a short comparison. With CHE652_DATA=2025
+the updated inputs of data_2025.py are used and the output goes to results_2025/.
 """
 import data as D
 from model import Scenario, solve
@@ -34,12 +35,14 @@ def show(label, ev, summary):
 
 
 if __name__ == "__main__":
+    out = "results" if D.DATA_VERSION == "workbook" else f"results_{D.DATA_VERSION}"
+    print(f"data version: {D.DATA_VERSION}")
     best = solve(Scenario(name="baseline"))
-    _, ev_best, s_best = write_run(best, "results/baseline", "optimal plan")
+    _, ev_best, s_best = write_run(best, f"{out}/baseline", "optimal plan")
     show("OPTIMAL", ev_best, s_best)
 
     rot = solve(cheapest_list_price_plan())
-    _, ev_rot, s_rot = write_run(rot, "results/rule_of_thumb", "rule of thumb: cheapest list price")
+    _, ev_rot, s_rot = write_run(rot, f"{out}/rule_of_thumb", "rule of thumb: cheapest list price")
     show("RULE OF THUMB (cheapest list price, build in India)", ev_rot, s_rot)
 
     saving = ev_rot["total"] - ev_best["total"]

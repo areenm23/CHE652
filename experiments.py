@@ -6,7 +6,8 @@ independent check in report.py.
     python experiments.py leadtime   # just one: sites | market | risk | disruption |
                                      #           leadtime | tornado | volume
 
-Writes one CSV per experiment to results/experiments/. Plot with plots.py.
+Writes one CSV per experiment to results/experiments/ (results_2025/experiments/ with
+CHE652_DATA=2025). Plot with plots.py.
 """
 import csv
 import os
@@ -18,7 +19,8 @@ import data as D
 from model import Scenario, solve, part_kg, machine_kg
 from report import check, COST_KEYS
 
-OUT = "results/experiments"
+ROOT = "results" if D.DATA_VERSION == "workbook" else f"results_{D.DATA_VERSION}"
+OUT = f"{ROOT}/experiments"
 SWEEP = dict(mip_gap=1e-4, time_limit=180)   # 0.01% gap: well under a dollar-level difference
 
 OTHER_RISK = sum(v for c, v in D.RISK_UPLIFT.items() if c != "India") / (len(D.COUNTRIES) - 1)
@@ -131,7 +133,15 @@ def market():
 
 @experiment
 def risk():
-    """India is the only country with risk factor 0 in the data. Give it a risk premium."""
+    """Workbook: India is the only country with risk factor 0; give it a risk premium.
+    2025 data: risk premium = k% per OECD risk category; vary k."""
+    if D.DATA_VERSION == "2025":
+        import data_2025
+        return run("risk", [Scenario(name=f"risk pct per category {k}",
+                                     risk_uplift={c: 1 + k * cat / 100
+                                                  for c, cat in data_2025.OECD_RISK_CATEGORY.items()},
+                                     **SWEEP)
+                            for k in (0, 2, 3, 5, 8, 10)])
     vals = [1.0, 1.05, 1.10, 1.15, round(OTHER_RISK, 4), 1.25, 1.30, 1.35]
     return run("risk", [Scenario(name=f"India risk uplift {u}", risk_uplift={"India": u}, **SWEEP)
                         for u in vals])
@@ -157,8 +167,12 @@ def leadtime():
     Two freight assumptions: the workbook's air rate, and a market-like air rate."""
     limits = [None, 30, 25, 20, 16, 14, 12, 10, 8, 6, 5, 4]
     out = []
-    for air_rate, tag in [(D.AIR_RATE, "workbook air rate"), (0.0005, "market-like air rate")]:
-        out += [Scenario(name=f"{tag} | limit {lim}", blocked_sourcing=("India",),
+    if D.DATA_VERSION == "2025":   # the base case already imports, so study it directly
+        rates, blocked = [(D.AIR_RATE, "updated air rate"), (0.0035, "workbook air rate")], ()
+    else:
+        rates, blocked = [(D.AIR_RATE, "workbook air rate"), (0.0005, "market-like air rate")], ("India",)
+    for air_rate, tag in rates:
+        out += [Scenario(name=f"{tag} | limit {lim}", blocked_sourcing=blocked,
                          max_lead_days=lim, air_rate=air_rate, **SWEEP) for lim in limits]
     return run("leadtime", out)
 

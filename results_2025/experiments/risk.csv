@@ -1,0 +1,7 @@
+scenario,status,proven_optimal,seconds,total_usd,per_machine_usd,purchase_usd,freight_usd,packaging_usd,duty_usd,labour_usd,assembly_setup_usd,assembly,part_sites,n_source_countries,top_sources,india_value_share,lines_bought_outside_india,n_lines,magnet_from,intl_kg_per_machine,air_share_of_intl_kg,lead_days,delivery_mode
+risk pct per category 0,Optimal,True,3.3,133797.56,133797.56,108566.48,118.5,2319.18,5466.76,10286.64,7040.0,India,India,2,India 60%; China 40%,0.5959,6,89,China,3526.72,0.0,9.67,local
+risk pct per category 2,Optimal,True,3.2,139199.78,139199.78,113968.7,118.5,2319.18,5466.76,10286.64,7040.0,India,India,2,India 60%; China 40%,0.5959,6,89,China,3526.72,0.0,9.67,local
+risk pct per category 3,Optimal,True,3.2,141899.95,141899.95,116638.88,119.74,2319.14,5495.56,10286.64,7040.0,India,India,3,India 59%; China 41%; Chile 0%,0.5937,28,89,China,3562.93,0.0,27.64,local
+risk pct per category 5,Optimal,True,11.3,147289.99,147289.99,121978.2,119.92,2319.07,5546.17,10286.64,7040.0,India,India,4,India 59%; China 41%; UK 0%; Chile 0%,0.5899,42,89,China,3566.67,0.0,27.64,local
+risk pct per category 8,Optimal,True,22.8,151881.19,151881.19,116849.42,988.46,2297.4,14419.27,10286.64,7040.0,India,India,6,Australia 53%; Japan 41%; UK 4%; China 1%,0.0001,83,89,Japan,3964.41,0.0536,27.64,local
+risk pct per category 10,Optimal,True,18.7,151896.84,151896.84,116854.79,988.87,2297.51,14429.03,10286.64,7040.0,India,India,6,Australia 53%; Japan 41%; UK 5%; Chile 0%,0.0001,83,89,Japan,3964.41,0.0536,27.64,local

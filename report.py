@@ -134,7 +134,7 @@ def evaluate(plan, sc):
     cost["freight"] += m_kg * usd_kg
     cost["packaging"] += m_kg * _pkg("part", h)
     if h != mkt:
-        cost["duty"] += (sum(part_value.values()) + asm_value) * D.IMPORT_DUTY_PCT[mkt] / 100 * sc.duty_scale
+        cost["duty"] += (sum(part_value.values()) + asm_value) * D.MACHINE_DUTY_PCT[mkt] / 100 * sc.duty_scale
 
     lead = max([slowest_in[b] + part_days[b] for b in D.PARTS] + [asm_days]) + del_days
     if sc.max_lead_days is not None and lead > sc.max_lead_days + 1e-6:

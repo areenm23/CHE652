@@ -1820,3 +1820,17 @@ COMPONENT_GROUP = {
 
 # Where the finished machines are delivered (the old code hard-coded India as the market).
 DEFAULT_MARKET = "India"
+
+# Duty on a finished MRI machine (HS 9018.13) entering the market. The workbook has one
+# rate per importer, so it is the same table; data_2025.py gives the machine its own rates.
+MACHINE_DUTY_PCT = dict(IMPORT_DUTY_PCT)
+
+# Data version: "workbook" (default, the team's spreadsheet) or "2025" (data_2025.py
+# replaces duty, risk, freight and helium with values checked against public sources).
+import os as _os
+DATA_VERSION = _os.environ.get("CHE652_DATA", "workbook")
+if DATA_VERSION == "2025":
+    import data_2025 as _d25
+    _d25.apply(globals())
+elif DATA_VERSION != "workbook":
+    raise ValueError(f"CHE652_DATA must be 'workbook' or '2025', not {DATA_VERSION!r}")

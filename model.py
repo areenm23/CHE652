@@ -324,7 +324,7 @@ class MRIModel:
         rate[h] * value_b; in every other case the right-hand side is <= 0. Minimisation
         pushes duty_b down onto the active bound, so duty_b equals the true duty."""
         sc, P, N = self.sc, self.prob, self.sc.n_machines
-        max_rate = max(D.IMPORT_DUTY_PCT.values()) / 100 * sc.duty_scale
+        max_rate = max(max(D.IMPORT_DUTY_PCT.values()), max(D.MACHINE_DUTY_PCT.values())) / 100 * sc.duty_scale
         assert max_rate <= 1, "big-M argument needs duty rate <= 100%"
         self.part_duty = {}
         machine_value_terms = []
@@ -349,7 +349,7 @@ class MRIModel:
             + N * (sum(max(part_labour_cost(b, a, sc) for a in self.sites) for b in D.PARTS)
                    + max(assembly_labour_cost(h, sc) for h in self.sites))
         self.machine_duty = self._cont("dutym")
-        rate = D.IMPORT_DUTY_PCT[sc.market] / 100 * sc.duty_scale
+        rate = D.MACHINE_DUTY_PCT[sc.market] / 100 * sc.duty_scale
         local = self.w[sc.market] if sc.market in self.w else 0   # assembled in the market itself
         P += self.machine_duty >= rate * pulp.lpSum(machine_value_terms) - m_val * local
         self.cost_terms["duty"].append(self.machine_duty)

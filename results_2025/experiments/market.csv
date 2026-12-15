@@ -1,0 +1,7 @@
+scenario,status,proven_optimal,seconds,total_usd,per_machine_usd,purchase_usd,freight_usd,packaging_usd,duty_usd,labour_usd,assembly_setup_usd,assembly,part_sites,n_source_countries,top_sources,india_value_share,lines_bought_outside_india,n_lines,magnet_from,intl_kg_per_machine,air_share_of_intl_kg,lead_days,delivery_mode
+market India,Optimal,True,9.6,147289.99,147289.99,121978.2,119.92,2319.07,5546.17,10286.64,7040.0,India,India,4,India 59%; China 41%; UK 0%; Chile 0%,0.5899,42,89,China,3566.67,0.0,27.64,local
+market USA,Optimal,True,2.5,142684.35,142684.35,115550.46,866.55,2318.65,2730.74,11537.95,9680.0,Peru,Indonesia Peru,4,Chile 55%; China 42%; UK 4%; Indonesia 0%,0.0,89,89,China,8168.03,0.026,61.14,sea
+market Germany,Optimal,True,2.7,142834.73,142834.73,115550.46,1016.93,2318.65,2730.74,11537.95,9680.0,Peru,Indonesia Peru,4,Chile 55%; China 42%; UK 4%; Indonesia 0%,0.0,89,89,China,8168.03,0.026,68.64,sea
+market China,Optimal,True,6.7,146578.18,146578.18,115682.03,13.95,2318.65,952.35,17051.2,10560.0,China,China Indonesia Peru,4,China 97%; UK 3%; Chile 0%; Indonesia 0%,0.0,89,89,China,492.3,0.0,49.81,local
+market Japan,Optimal,True,2.3,142963.19,142963.19,115555.0,1143.42,2318.65,2728.16,11537.95,9680.0,Peru,Indonesia Peru,4,Chile 54%; China 42%; UK 4%; Indonesia 0%,0.0,89,89,China,8168.03,0.026,74.95,sea
+market Brazil,Optimal,True,2.2,142605.58,142605.58,115550.46,787.77,2318.65,2730.74,11537.95,9680.0,Peru,Indonesia Peru,4,Chile 55%; China 42%; UK 4%; Indonesia 0%,0.0,89,89,China,8168.03,0.026,57.21,sea

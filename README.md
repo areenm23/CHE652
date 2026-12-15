@@ -28,8 +28,29 @@ python test_model.py        # sanity tests
 | `run_baseline.py`, `experiments.py`, `plots.py` | Runs, sweeps, charts |
 | `test_model.py` | Tests (incl. proof that variable pruning does not change the optimum) |
 | `legacy/` | The original submission code and its output, kept for reference |
+| `data_2025.py`, `DATA_AUDIT.md` | Inputs corrected against public sources (Dec 2026), and why |
+| `report/` | The revised report (LaTeX + PDF); it uses the corrected data |
 
-## Results
+## Two data versions
+
+The workbook data turned out to have errors (duty figures include reclaimable VAT/GST, India's
+risk factor 1.00 contradicts the OECD rating, freight and helium far off); see `DATA_AUDIT.md`.
+
+| | Workbook data (default) | Corrected data (`CHE652_DATA=2025`) |
+|---|---|---|
+| Output folder | `results/` | `results_2025/` |
+| Best plan, India market | everything in India, $86,658.30 | parts and assembly in India, 42 of 89 items abroad, $147,289.99 |
+| Saving vs cheapest-list-price rule | 14.7% | 1.2% |
+| Next best assembly site | Indonesia +20.2% | Peru +3.7% |
+| Other markets | Indonesia (USA: India) | Peru (China: China) |
+
+```powershell
+$env:CHE652_DATA = "2025"; python run_baseline.py; python experiments.py; python plots.py
+```
+
+The report uses the corrected data. The sections below describe the **workbook-data** runs.
+
+## Results (workbook data)
 
 All numbers below are USD per machine, from runs in `results/` that HiGHS proved optimal
 (gap <= 0.0001% for the base case, <= 0.01% for the sweeps) and that passed the independent cost check.
