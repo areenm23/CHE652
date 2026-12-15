@@ -1,0 +1,27 @@
+scenario,status,proven_optimal,seconds,total_usd,per_machine_usd,purchase_usd,freight_usd,packaging_usd,duty_usd,labour_usd,assembly_setup_usd,assembly,part_sites,n_source_countries,top_sources,india_value_share,intl_kg_per_machine,air_share_of_intl_kg,lead_days,delivery_mode
+base | reference,Optimal,True,6.3,86658.3,86658.3,67158.13,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+base | price_scale x0.8,Optimal,True,7.5,73226.67,73226.67,53726.5,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+base | price_scale x1.2,Optimal,True,5.9,100089.92,100089.92,80589.76,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+base | wage_scale x0.8,Optimal,True,6.5,84600.97,84600.97,67158.13,0.0,2173.53,0.0,8229.31,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+base | wage_scale x1.2,Optimal,True,5.4,88715.63,88715.63,67158.13,0.0,2173.53,0.0,12343.96,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+base | duty_scale x0.8,Optimal,True,5.8,86658.3,86658.3,67158.13,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+base | duty_scale x1.2,Optimal,True,5.6,86658.3,86658.3,67158.13,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+base | setup_scale x0.8,Optimal,True,5.0,85250.3,85250.3,67158.13,0.0,2173.53,0.0,10286.64,5632.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+base | setup_scale x1.2,Optimal,True,4.9,88066.3,88066.3,67158.13,0.0,2173.53,0.0,10286.64,8448.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+base | air_rate x0.8,Optimal,True,5.0,86658.3,86658.3,67158.13,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+base | air_rate x1.2,Optimal,True,5.0,86658.3,86658.3,67158.13,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+base | sea_rate x0.8,Optimal,True,6.0,86658.3,86658.3,67158.13,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+base | sea_rate x1.2,Optimal,True,5.8,86658.3,86658.3,67158.13,0.0,2173.53,0.0,10286.64,7040.0,India,India,1,India 100%,1.0,0.0,0.0,0.0,local
+no Indian suppliers | reference,Optimal,True,20.6,97519.09,97519.09,62965.8,239.04,2172.43,14815.18,10286.64,7040.0,India,India,6,Japan 83%; Indonesia 8%; Germany 5%; China 2%,0.0,3790.91,0.0066,22.17,local
+no Indian suppliers | price_scale x0.8,Optimal,True,27.4,81962.89,81962.89,50372.64,239.04,2172.43,11852.15,10286.64,7040.0,India,India,6,Japan 83%; Indonesia 8%; Germany 5%; China 2%,0.0,3790.91,0.0066,22.17,local
+no Indian suppliers | price_scale x1.2,Optimal,True,34.3,113075.29,113075.29,75558.97,239.04,2172.43,17778.22,10286.64,7040.0,India,India,6,Japan 83%; Indonesia 8%; Germany 5%; China 2%,0.0,3790.91,0.0066,22.17,local
+no Indian suppliers | wage_scale x0.8,Optimal,True,28.0,95461.76,95461.76,62965.8,239.04,2172.43,14815.18,8229.31,7040.0,India,India,6,Japan 83%; Indonesia 8%; Germany 5%; China 2%,0.0,3790.91,0.0066,22.17,local
+no Indian suppliers | wage_scale x1.2,Optimal,True,25.2,99576.41,99576.41,62965.8,239.04,2172.43,14815.18,12343.96,7040.0,India,India,6,Japan 83%; Indonesia 8%; Germany 5%; China 2%,0.0,3790.91,0.0066,22.17,local
+no Indian suppliers | duty_scale x0.8,Optimal,True,11.1,94554.32,94554.32,62954.36,239.04,2172.43,11861.85,10286.64,7040.0,India,India,6,Japan 83%; Indonesia 9%; Germany 5%; Australia 2%,0.0,3790.91,0.0066,22.17,local
+no Indian suppliers | duty_scale x1.2,Optimal,True,31.1,100482.03,100482.03,62967.32,239.04,2172.43,17776.61,10286.64,7040.0,India,India,6,Japan 83%; Indonesia 8%; Germany 5%; China 3%,0.0,3790.91,0.0066,22.17,local
+no Indian suppliers | setup_scale x0.8,Optimal,True,39.0,96111.09,96111.09,62965.8,239.04,2172.43,14815.18,10286.64,5632.0,India,India,6,Japan 83%; Indonesia 8%; Germany 5%; China 2%,0.0,3790.91,0.0066,22.17,local
+no Indian suppliers | setup_scale x1.2,Optimal,True,28.1,98927.09,98927.09,62965.8,239.04,2172.43,14815.18,10286.64,8448.0,India,India,6,Japan 83%; Indonesia 8%; Germany 5%; China 2%,0.0,3790.91,0.0066,22.17,local
+no Indian suppliers | air_rate x0.8,Optimal,True,42.1,97478.84,97478.84,62965.8,198.79,2172.43,14815.18,10286.64,7040.0,India,India,6,Japan 83%; Indonesia 8%; Germany 5%; China 2%,0.0,3790.91,0.0066,22.17,local
+no Indian suppliers | air_rate x1.2,Optimal,True,29.7,97559.34,97559.34,62965.8,279.29,2172.43,14815.18,10286.64,7040.0,India,India,6,Japan 83%; Indonesia 8%; Germany 5%; China 2%,0.0,3790.91,0.0066,22.17,local
+no Indian suppliers | sea_rate x0.8,Optimal,True,18.6,97511.53,97511.53,62965.8,231.48,2172.43,14815.18,10286.64,7040.0,India,India,6,Japan 83%; Indonesia 8%; Germany 5%; China 2%,0.0,3790.91,0.0066,22.17,local
+no Indian suppliers | sea_rate x1.2,Optimal,True,25.1,97526.65,97526.65,62965.8,246.6,2172.43,14815.18,10286.64,7040.0,India,India,6,Japan 83%; Indonesia 8%; Germany 5%; China 2%,0.0,3790.91,0.0066,22.17,local

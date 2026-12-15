@@ -1,0 +1,555 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../results/figures/}}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\newcommand{\usd}[1]{\$#1}
+
+\title{Designing a Global Supply Chain for MRI Machines:\\ A Mixed-Integer Linear Programming Model\\[0.4em]\large Revised report}
+\author{Areen Mahich \and Swaraj Pradhan}
+\date{CHE652 \quad --- \quad Revised December 2026 (first version 11 July 2025)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We decide where each of the twelve sub-assemblies of an MRI machine is made, where the machine is
+assembled, which of sixteen countries supplies each of its 89 purchased items, and whether every
+international shipment travels by air or by sea. The decisions are made by a mixed-integer
+\emph{linear} program that minimises the landed cost of delivering machines to a market:
+purchase price with insurance, set-up, logistics and risk overheads, freight, packaging, import
+duty at every border, labour, and the fixed cost of the assembly site, optionally under a limit on
+delivery time. Import duty, whose rate and base both depend on decisions, is linearised exactly.
+The model is solved to proven optimality with the open-source solver HiGHS, and every reported
+plan is re-costed by independent code.
+
+With the project data, the optimal network builds everything in India at
+\usd{86{,}658.30} per machine, 14.7\% cheaper than a ``buy at the lowest list price'' rule of thumb.
+The decision is driven by India being the market (26.85\% import duty on anything assembled
+elsewhere), by low Indian wages and by a zero risk factor for India in the data; giving India an
+average risk premium still leaves 85 of the 89 items sourced there. For other markets the best
+assembly site moves to Indonesia. Freight is below 0.35\% of cost whenever goods can travel by sea,
+and becomes significant only when heavy items must fly, which happens below a lead time of about
+eight days.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Introduction}
+
+An MRI machine is built from a superconducting magnet, a cryogenic system and a set of coils,
+amplifiers, electronics and mechanical sub-assemblies. Its manufacturer has to choose, for every
+one of these sub-assemblies, a country to make it in, a country to assemble the machine in, and a
+supplier country for every raw material and bought-in component. Each choice changes several cost
+items at once. A cheap supplier may carry a high risk premium; a cheap factory may sit behind a high
+import duty; a fast air shipment of a 3.5-tonne magnet costs more than the magnet's sea freight by a
+factor of several thousand.
+
+This report builds a single optimisation model that weighs all of these at the same time and
+answers the following questions for the project data:
+\begin{enumerate}
+  \item What is the cheapest network, and how much better is it than a simple sourcing rule?
+  \item How robust is that answer to the risk assumptions, to the choice of market, to supplier or
+        site outages, and to $\pm$20\% changes in prices, wages, duty and freight rates?
+  \item What does a faster delivery promise cost?
+\end{enumerate}
+
+\paragraph{About this revision.} The first version of this project contained a model that, because
+of several implementation errors, did not actually enforce the bill of materials and priced most
+cost items at zero, so its reported results were not a solution of the stated problem.
+Appendix~\ref{app:errata} lists those errors. Everything in this revision, the data handling, the
+model, the solver and all results, has been rebuilt and is reproducible with the code in the project
+repository (Appendix~\ref{app:repro}).
+
+%=====================================================================
+\section{Problem and data}
+
+\subsection{Network}
+\begin{itemize}
+  \item \textbf{16 countries} that can sell components, make parts or assemble: UK, USA, Germany,
+  Saudi Arabia, China, Australia, India, Brazil, Kazakhstan, Canada, Chile, Peru, Mexico, Indonesia,
+  Japan, South Korea.
+  \item \textbf{12 parts} (sub-assemblies): shim coils, RF coils, gradient coil, patient table, PDU,
+  gradient amplifier, RF amplifier, RF receiver assembly, image reconstruction computer, peripheral
+  devices, MRI safety system, RF shielding.
+  \item \textbf{42 components}. The bill of materials has \textbf{87} (component, part) lines; final
+  assembly also needs one superconducting magnet and 200\,L of liquid helium, giving \textbf{89}
+  purchase lines per machine.
+  \item \textbf{2 transport modes} between countries (air, sea); goods that stay in one country move
+  ``locally'' at no freight cost.
+  \item \textbf{One market} that receives the finished machines (India unless stated otherwise).
+\end{itemize}
+
+\subsection{Data}
+All data come from the team's workbook (\texttt{aup\_652.xlsx}) and are listed in
+\texttt{data.py}. Table~\ref{tab:data} summarises them.
+
+\begin{table}[H]
+\centering\small
+\caption{Input data.}\label{tab:data}
+\begin{tabular}{p{4.6cm}p{9.6cm}}
+\toprule
+Item & Content \\
+\midrule
+Purchase prices & USD per unit, by component and country; 25 cells are marked ``not available'' \\
+Bill of materials & units of each component per part, plus magnet and helium for assembly \\
+Units and weights & unit of each component (kg, L, m, m$^2$, g, piece) and its kg per unit (magnet 3{,}500\,kg, helium 0.125\,kg/L, \dots) \\
+Price overheads & insurance (0.3--0.75\%), supplier set-up (2.0--3.2\%), internal logistics and handling (1.5--2.8\%), risk multiplier (1.00--1.40) \\
+Distances & airport-to-airport and port-to-port distance for every pair (no India--Kazakhstan sea route) \\
+Freight & air \usd{0.0035} and sea \usd{0.00000155} per kg per km; speeds 900 and 35\,km/h \\
+Transport rules & helium by air only; copper, aluminium and 316 steel by sea only \\
+Import duty & rate charged by each importing country (0\% USA to 33.38\% Brazil) \\
+Labour & hourly wage by country and skill (4 levels); hours by skill for each part and for final assembly (1{,}158.9\,h) \\
+Assembly setup & fixed cost of the assembly site (\usd{7{,}040} India to \usd{22{,}880} Saudi Arabia) \\
+Packaging & cost per kg by country and packaging type (13 types) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Corrections to the data used in the first version.} Prices had been filled in for items
+the workbook marks as unavailable (magnets in Saudi Arabia, Chile and Peru; niobium and capacitors in
+eleven countries); these items are now unavailable. A 4{,}000\,km India--Kazakhstan sea route that
+does not exist in the workbook was removed. The weights and the air/sea rules, which had not been used,
+are now part of the model. Two components (foam damper, EMI paint) appear in no part's bill of
+materials and therefore play no role.
+
+\paragraph{Assumptions added by us.}
+(i)~Customs value is the list price of the goods plus, for parts and machines, the labour that went
+into them; freight is not included. (ii)~Duty is paid at every border crossing and never refunded.
+(iii)~Each group of goods (metals, liquids, electronics, cables, polymers, cryogen, magnet, parts)
+may use only suitable packaging types, and the cheapest suitable type in the dispatching country is
+used. (iv)~Every international leg has a handling time of 1 day (air) or 3 days (sea) on top of the
+transit time. (v)~Manufacturing time is not modelled.
+
+%=====================================================================
+\section{Mathematical model}
+
+\subsection{Sets and indices}
+\begin{tabular}{lp{11.6cm}}
+$c \in \mathcal{C}$ & countries; $a$ = part factory, $h$ = assembly site, $s$ = seller, $k^\star$ = market \\
+$b \in \mathcal{P}$ & parts \\
+$e \in \mathcal{E}$ & components; $\mathcal{E}_b = \{e : q_{eb} > 0\}$ the bill of materials of part $b$ \\
+$e \in \mathcal{A}$ & items bought for final assembly (magnet, helium) \\
+$\mathcal{S}_e \subseteq \mathcal{C}$ & countries that sell $e$ \\
+$\mathcal{M}(o,d,e)$ & allowed modes from $o$ to $d$ for item $e$: $\{\text{local}\}$ if $o=d$, else the subset of $\{\text{air},\text{sea}\}$ permitted by the transport rules and the existence of a route \\
+\end{tabular}
+
+\subsection{Parameters}
+\begin{tabular}{lp{12.4cm}}
+$N$ & number of machines \\
+$q_{eb}$, $q^{A}_{e}$ & units of $e$ per part $b$ / per machine at assembly \\
+$p_{se}$ & list price of $e$ in country $s$ \\
+$\mu_s$ & landed-price multiplier $1 + (\text{ins}_s + \text{setup}_s + \text{logistics}_s)/100 + (\text{risk}_s - 1)$ \\
+$\omega_e$ & kg per unit of $e$; $W_b = \sum_{e} q_{eb}\,\omega_e$, $W^{M}$ = weight of a machine \\
+$\rho^{m}_{od}$ & freight per kg from $o$ to $d$ by $m$: rate$^m \times$ distance$^m_{od}$ (0 for local) \\
+$t^{m}_{od}$ & leg time in days: handling$^m$ + distance$^m_{od}$ / speed$^m$ / 24 (0 for local) \\
+$\pi_{c,g}$ & cheapest suitable packaging cost per kg for goods group $g$ dispatched from $c$ \\
+$\tau_c$ & import duty rate of country $c$ \\
+$L_{ba}$, $L^{A}_{h}$ & labour cost of one part $b$ in $a$ / of one final assembly in $h$ ($\sum_k$ hours $\times$ wage) \\
+$F_h$ & fixed cost of assembly site $h$ \\
+$T$ & maximum lead time (optional) \\
+\end{tabular}
+
+\subsection{Decision variables}
+All decisions are binary; the duty and lead-time auxiliaries are continuous.
+
+\begin{tabular}{lp{12.4cm}}
+$z_{ba} \in \{0,1\}$ & 1 if part $b$ is made in country $a$ \\
+$w_{h} \in \{0,1\}$ & 1 if final assembly is in $h$ \\
+$f_{ebsam} \in \{0,1\}$ & 1 if component $e$ for part $b$ is bought in $s$ and sent to factory $a$ by mode $m$ \\
+$g_{bahm} \in \{0,1\}$ & 1 if part $b$ is sent from its factory $a$ to assembly site $h$ by $m$ \\
+$f^{A}_{eshm} \in \{0,1\}$ & 1 if assembly item $e$ (magnet, helium) is bought in $s$ and sent to $h$ by $m$ \\
+$k_{hm} \in \{0,1\}$ & 1 if finished machines are sent from $h$ to the market $k^\star$ by $m$ \\
+$D_b,\ D^{M} \ge 0$ & import duty on part $b$ at the assembly site; on the machines at the market \\
+$\theta_b,\ \theta^{A} \ge 0$ & slowest inbound leg of part $b$; of the magnet/helium \\
+\end{tabular}
+
+Variables exist only for allowed combinations ($s \in \mathcal{S}_e$, $m \in \mathcal{M}$).
+
+\subsection{Constraints}
+\begin{align}
+& \textstyle\sum_{a} z_{ba} = 1 \quad \forall b, \qquad \sum_{h} w_{h} = 1 \label{c:sites}\\
+& \textstyle\sum_{s,m} f_{ebsam} = z_{ba} \quad \forall b,\ e \in \mathcal{E}_b,\ a \label{c:bom}\\
+& \textstyle\sum_{h,m} g_{bahm} = z_{ba} \quad \forall b, a, \qquad \sum_{a,m} g_{bahm} = w_{h} \quad \forall b, h \label{c:parts}\\
+& \textstyle\sum_{s,m} f^{A}_{eshm} = w_{h} \quad \forall e \in \mathcal{A},\ h, \qquad \sum_{m} k_{hm} = w_{h} \quad \forall h \label{c:asm}
+\end{align}
+(\ref{c:sites}) places every part and the assembly; (\ref{c:bom}) buys every bill-of-materials line
+exactly once and delivers it to wherever its part is made; (\ref{c:parts}) moves every part from its
+factory to the assembly site; (\ref{c:asm}) brings magnet and helium to the assembly site and the
+machines to the market. Optional lead-time constraints:
+\begin{align}
+& \theta_b \ge \textstyle\sum_{s,a,m} t^{m}_{sa} f_{ebsam} \quad \forall b,\ e\in\mathcal{E}_b, \qquad
+  \theta^{A} \ge \textstyle\sum_{s,h,m} t^{m}_{sh} f^{A}_{eshm} \quad \forall e \in \mathcal{A} \label{c:t1}\\
+& \theta_b + \textstyle\sum_{a,h,m} t^{m}_{ah}\, g_{bahm} + \sum_{h,m} t^{m}_{hk^\star} k_{hm} \le T \quad \forall b, \qquad
+  \theta^{A} + \textstyle\sum_{h,m} t^{m}_{hk^\star} k_{hm} \le T. \label{c:t2}
+\end{align}
+
+\subsection{Objective}
+Because each binary selects a whole arc (item, origin, destination, mode), the cost of each arc is
+a constant:
+\begin{align*}
+C^{f}_{ebsam} &= N q_{eb}\Big[ p_{se}\,\mu_s + \omega_e\,(\rho^{m}_{sa} + \pi_{s,g(e)}) + [s \ne a]\,\tau_a\,p_{se} \Big],\\
+C^{g}_{bahm} &= N W_b\,(\rho^{m}_{ah} + \pi_{a,\text{part}}), \qquad
+C^{k}_{hm} = N W^{M} (\rho^{m}_{hk^\star} + \pi_{h,\text{part}}),
+\end{align*}
+and $C^{fA}_{eshm}$ like $C^{f}$ with $q^{A}_e$. The model minimises
+\begin{equation}
+\sum C^{f} f + \sum C^{g} g + \sum C^{fA} f^{A} + \sum C^{k} k
+ + N\sum_{b,a} L_{ba} z_{ba} + \sum_{h} (N L^{A}_{h} + F_h)\, w_h + \sum_b D_b + D^{M}.
+\end{equation}
+
+\subsection{Exact linearisation of import duty}
+A part made in $a \ne h$ pays duty $\tau_h V_b$ when it enters the assembly country, where its
+customs value
+$V_b = \sum N q_{eb} p_{se} f_{ebsam} + \sum_a N L_{ba} z_{ba}$
+is a linear expression. Both the rate and the value depend on decisions, so the duty is the product
+of $w_h$ and $V_b$. With $\overline{V}_b$ an upper bound on $V_b$ (highest price of every line plus
+the highest labour cost), we add for every $h$
+\begin{equation}
+D_b \ \ge\ \tau_h V_b - \overline{V}_b\,(1 - w_h + z_{bh}). \label{c:duty}
+\end{equation}
+If assembly is in $h$ and the part is made elsewhere, (\ref{c:duty}) reads $D_b \ge \tau_h V_b$. In
+every other case its right-hand side is at most $\tau_h V_b - \overline{V}_b \le 0$ (all rates are
+below 100\%). Since $D_b$ only appears in the objective with a positive sign, the optimum sets $D_b$
+to exactly the true duty. The duty on finished machines entering the market is handled in the same
+way: $D^{M} \ge \tau_{k^\star}\big(\sum_b V_b + V^{A}\big) - \overline{V}^{M} w_{k^\star}$, where
+$V^{A}$ is the value of magnet, helium and assembly labour.
+
+The resulting model is linear: no product of variables remains and no non-convex solver setting is
+needed.
+
+\subsection{Removing dominated options}
+For a given line and destination, an option (seller, mode) is \emph{dominated} if another option is
+no more expensive, arrives no later and carries no more customs value. Replacing a dominated option
+by the dominating one in any feasible plan keeps (\ref{c:t1})--(\ref{c:t2}) satisfied and does not
+increase any cost term, including the duty terms, which are non-decreasing in customs value. Removing
+dominated options therefore cannot change the optimal cost. It reduces the base model from 41{,}874
+to 9{,}357 variables (2{,}030 constraints). A test solves a case with a binding lead-time limit
+with and without this step and obtains the same optimum.
+
+%=====================================================================
+\section{Solution method and verification}
+
+The model is written in Python with PuLP and solved by HiGHS~\cite{highs}, an open-source
+branch-and-cut solver for mixed-integer linear programs~\cite{pulp}. The base case is solved to a
+relative gap of $10^{-6}$ in about 5\,s on a laptop CPU; scenario sweeps use a gap of $10^{-4}$
+(0.01\%), and the cases with a tight lead-time limit take one to three minutes.
+
+Every reported plan is checked by a separate routine that does not reuse the model's expressions. It
+reads the chosen sites, sellers and modes and recomputes all cost items from the raw data. It also
+checks that every bill-of-materials line is bought exactly once from a country that sells it, that
+every leg uses an allowed mode and an existing route, and that the lead time is within the limit. In
+all 92 runs reported here the solver's objective and the recomputed cost agree, and every run was
+proven optimal within its gap. Automated tests also confirm that an impossible lead time is
+reported as infeasible, and that the checker rejects a deliberately broken plan.
+
+%=====================================================================
+\section{Results: base case}
+
+\subsection{Optimal network}
+With delivery to India and no lead-time limit, the optimal plan makes all twelve parts in India,
+assembles in India and buys all 89 items in India. The cost is \usd{86{,}658.30} per machine
+(Table~\ref{tab:base}).
+
+\begin{table}[H]
+\centering\small
+\caption{Cost per machine: optimal plan and a rule of thumb.}\label{tab:base}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Optimal} & \multicolumn{2}{c}{Rule of thumb} \\
+Cost item & USD & share & USD & share \\
+\midrule
+Purchase (with overheads) & 67{,}158.13 & 77.5\% & 68{,}207.19 & 67.1\% \\
+Labour & 10{,}286.64 & 11.9\% & 10{,}286.64 & 10.1\% \\
+Assembly setup & 7{,}040.00 & 8.1\% & 7{,}040.00 & 6.9\% \\
+Packaging & 2{,}173.53 & 2.5\% & 2{,}172.40 & 2.1\% \\
+Freight & 0.00 & 0.0\% & 233.94 & 0.2\% \\
+Import duty & 0.00 & 0.0\% & 13{,}635.34 & 13.4\% \\
+\midrule
+Total & \textbf{86{,}658.30} & & \textbf{101{,}575.50} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three features of the data produce this answer:
+\begin{enumerate}
+  \item \textbf{India is the market.} A machine assembled anywhere else pays India's 26.85\% import
+  duty on its full value, the second-highest rate in the data.
+  \item \textbf{Indian wages are among the lowest}: lowest of all sixteen countries for unskilled and
+  semi-skilled work, second to Indonesia for skilled and highly skilled work.
+  \item \textbf{India's risk factor is zero in the workbook}, while every other country carries a
+  premium of 7--40\% on its prices. Section~\ref{sec:risk} tests how much this matters.
+\end{enumerate}
+
+\subsection{Comparison with a rule of thumb}
+A buyer without a model might purchase every item where its list price is lowest, which is China
+for every item, and build in India. Optimising transport modes for that plan gives
+\usd{101{,}575.50} per machine (Table~\ref{tab:base}, Figure~\ref{fig:cost}). The optimal plan is
+\textbf{\usd{14{,}917.21} (14.7\%) cheaper}, and almost all of the difference is import duty:
+China's lower list prices do not survive a 30.5\% risk premium plus India's duty.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{cost_breakdown.png}
+\caption{Cost per machine by item, optimal plan versus the rule of thumb.}\label{fig:cost}
+\end{figure}
+
+\subsection{How much worse are other assembly sites?}
+Forcing final assembly into each country in turn and re-optimising everything else
+(Figure~\ref{fig:sites}) shows that India is not a close call: the runner-up, Indonesia, costs
+\usd{104{,}167.90} (+20.2\%), followed by Peru (+31.2\%) and China (+33.8\%); Germany is the most
+expensive at \usd{159{,}931.01} (+84.6\%).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{assembly_sites.png}
+\caption{Best cost per machine when final assembly is fixed in each country.}\label{fig:sites}
+\end{figure}
+
+%=====================================================================
+\section{Scenario analysis}
+
+\subsection{India's zero risk factor}\label{sec:risk}
+We replace India's risk multiplier of 1.00 by values up to 1.35; the average of the other fifteen
+countries is 1.21 (Figure~\ref{fig:risk}). The cost rises from \usd{86{,}658} to \usd{95{,}196}
+(+9.9\%) at the average premium, but assembly and all twelve parts stay in India, and 85 of the 89
+items are still bought there. The items that leave are the magnet, which comes from Japan by sea
+once India's premium reaches 1.15, and the capacitors for three parts, which come from China. The
+all-India answer is therefore mainly a consequence of India being the market, not of the zero risk
+factor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{india_risk.png}
+\caption{Cost and number of items bought outside India as India's risk multiplier increases.
+Dashed line: average multiplier of the other countries.}\label{fig:risk}
+\end{figure}
+
+\subsection{Other markets}
+\begin{table}[H]
+\centering\small
+\caption{Best network for different markets.}\label{tab:market}
+\begin{tabular}{lrll}
+\toprule
+Market & USD / machine & Assembly and parts & Remarks \\
+\midrule
+India & 86{,}658 & India & everything local \\
+USA & 86{,}783 & India & USA charges 0\% duty; ship by sea (+\usd{125}) \\
+Japan & 93{,}345 & Indonesia & \\
+China & 95{,}260 & Indonesia & \\
+Germany & 99{,}202 & Indonesia & \\
+Brazil & 108{,}487 & Indonesia & highest duty in the data (33.38\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a market other than India the machine pays that market's duty wherever it is built, so India
+loses its home advantage (Table~\ref{tab:market}). For Japan, China, Germany and Brazil, parts and
+assembly move to Indonesia. Of the 87 bill-of-materials lines, 82--83 are still bought in India
+and exported, the capacitors (3--4 lines) come from China, fibre glass is bought in Indonesia, and the
+magnet comes from Japan by sea. For the German
+market, forcing assembly back into India costs \usd{100{,}890}, which is \usd{1{,}688} more.
+Indonesia's 11\% import duty (India: 26.85\%) makes the cheaper Japanese magnet worth importing, and
+its labour for parts and assembly costs \usd{9{,}149} against \usd{10{,}287} in India; together these
+outweigh its higher assembly setup cost (\usd{7{,}920} against \usd{7{,}040}).
+
+\subsection{Supplier and site outages}
+\begin{table}[H]
+\centering\small
+\caption{Outage scenarios (market India).}\label{tab:disr}
+\begin{tabular}{p{4.3cm}rrp{5.9cm}}
+\toprule
+Scenario & USD / machine & Change & Response \\
+\midrule
+None & 86{,}658 & -- & all India \\
+No Chinese suppliers & 86{,}658 & 0.0\% & none needed (China not used) \\
+No Indian suppliers & 97{,}519 & +12.5\% & still build in India; components from China (18), Indonesia (15), UK (3), Australia and Germany (1 each); magnet from Japan; \usd{14{,}815} duty \\
+No Indian or Chinese suppliers & 97{,}556 & +12.6\% & China's items move to other suppliers for \usd{37} more \\
+No Indian factories or assembly & 104{,}168 & +20.2\% & build in Indonesia from Indian components and a Japanese magnet \\
+India unavailable for everything (still the market) & 104{,}898 & +21.0\% & build in Indonesia; buy in Indonesia, Japan, Germany, China \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Losing Indian suppliers costs 12.5\%. Losing China as well costs almost nothing extra
+(Table~\ref{tab:disr}): several countries are within a few dollars of China for the items it
+supplies. Losing India as a manufacturing location is the most expensive outage, but the network
+can fall back to Indonesia at +20--21\%.
+
+\subsection{Speed versus cost}
+To study delivery time we take the case without Indian suppliers, in which goods must cross borders,
+and impose a maximum time $T$ from a component leaving its supplier to the machine reaching the
+market (Figure~\ref{fig:lead}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{leadtime_tradeoff.png}
+\caption{Cost per machine against the lead-time limit, with Indian suppliers unavailable, for the
+workbook air rate and for a market-like air rate.}\label{fig:lead}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{No limit down to 12 days: about \usd{97{,}500}.} Everything except helium goes by sea.
+  The unconstrained plan takes 22.2 days; a 12.9-day plan costs only \usd{84} more.
+  \item \textbf{10 days: \usd{101{,}152}.} The Japanese magnet is too slow by sea and is replaced by a
+  Chinese one.
+  \item \textbf{8 days: \usd{124{,}662}.} At the workbook air rate, flying the 3.5-tonne magnet is so
+  expensive that the model buys a dearer Indonesian magnet, the only one that arrives in time by sea
+  (6.75 days).
+  \item \textbf{6 days or less: \usd{132{,}425}.} Everything flies and freight rises from about
+  \usd{300} to \usd{30{,}659}. The parts are now made in Indonesia rather than India. Copper,
+  aluminium and 316 steel may not fly, and no sea leg into India takes less than 6.75 days, so the
+  parts are made next to the metal suppliers and fly to India as finished parts.
+\end{itemize}
+
+The workbook's air rate (\usd{0.0035}/kg/km, about \usd{28}/kg from the UK to India) is high
+compared with typical commercial rates. With a rate seven times lower (\usd{0.0005}/kg/km) the
+6-day network costs \usd{106{,}146} instead of \usd{132{,}425}, while the cost above a 10-day limit
+hardly changes. The air rate is therefore only important for promises of under about ten days.
+
+\subsection{Sensitivity to individual parameters}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{tornado.png}
+\caption{Change in cost per machine when one parameter is changed by $-20\%$ or $+20\%$.}\label{fig:tornado}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Change in USD per machine for a $\pm$20\% change in one parameter.}\label{tab:tornado}
+\begin{tabular}{lrr}
+\toprule
+Parameter & Base case & No Indian suppliers \\
+\midrule
+Component prices & $\pm$13{,}432 & $\pm$15{,}556 \\
+Import duty rates & 0 & $\pm$2{,}964 \\
+Wages & $\pm$2{,}057 & $\pm$2{,}057 \\
+Assembly setup cost & $\pm$1{,}408 & $\pm$1{,}408 \\
+Air freight rate & 0 & $\pm$40 \\
+Sea freight rate & 0 & $\pm$8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No single $\pm$20\% change moves the assembly site or any part (Figure~\ref{fig:tornado},
+Table~\ref{tab:tornado}). Component prices dominate the cost. Duty matters only once goods cross
+borders. Freight is negligible.
+
+More generally, freight is at most 0.35\% of the cost in every run in which less than 5\% of the
+internationally moved weight travels by air. It becomes large only when something heavy must fly:
+with a lead-time limit of six days or less (23\% of the cost), or when assembly is forced into
+Kazakhstan, which has no sea route to India, so the 3.8-tonne machine must be flown (23\%).
+
+\subsection{Volume}
+The network does not change with the number of machines; only the fixed assembly setup cost is
+spread over more units. The cost per machine is \usd{86{,}658} for one machine, \usd{81{,}026} for
+five, \usd{79{,}970} for twenty and \usd{79{,}689} for one hundred.
+
+%=====================================================================
+\section{Discussion}
+
+\begin{itemize}
+  \item \textbf{Landed cost, not list price, decides sourcing.} The country with the lowest list price
+  for every component (China) is not used at all in the base case. Risk premiums and import duty
+  outweigh the price differences, and the model saves 14.7\% against the lowest-price rule.
+  \item \textbf{Where the market is matters more than where things are cheap.} Duty is charged on the
+  whole machine at the market's border, so assembling in the market country is worth a great deal
+  when that country's duty is high (India, Brazil) and almost nothing when it is zero (USA).
+  \item \textbf{Indonesia is the natural second site.} It is the best alternative to India for
+  assembly and the best choice for every non-Indian market tested except the USA, because of low
+  wages, an 11\% import duty and short sea routes to India and East Asia.
+  \item \textbf{The magnet drives the logistics decisions.} It is about 86\% of the purchase cost in the base case and
+  3{,}500\,kg of the 3{,}791\,kg machine. Every change in lead time or risk shows up first as a change in
+  where the magnet comes from.
+  \item \textbf{Speed is cheap down to about 12 days and very expensive below 8.} Promising faster
+  delivery than that means flying the magnet or relocating part production next to metal suppliers.
+\end{itemize}
+
+%=====================================================================
+\section{Limitations and future work}
+
+\begin{itemize}
+  \item \textbf{Single period, deterministic.} There is no demand profile, inventory or capacity; a
+  multi-period model with capacities at suppliers and factories would allow volume to change the
+  network.
+  \item \textbf{No production time or overtime.} The workbook contains overtime wages and daily
+  working hours, but without production-time constraints overtime is never worth paying for.
+  Adding manufacturing lead time would make this trade-off meaningful.
+  \item \textbf{Duty and customs value are simplified.} No free-trade agreements, duty drawback or
+  freight in the customs value; several workbook duty figures look like VAT/GST rates.
+  \item \textbf{Risk enters only as a price premium.} A scenario-based or robust model could
+  instead protect against supplier failure, for example by requiring two suppliers for critical items.
+  \item \textbf{Data quality.} India's zero risk factor and the high air freight rate are the two
+  inputs that most change the answers. Both should be checked against external sources.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion}
+
+The rebuilt model is a linear, exactly solved representation of the sourcing, manufacturing,
+assembly and transport decisions for an MRI machine. For the project data it recommends building
+entirely in India at \usd{86{,}658.30} per machine, 14.7\% below a lowest-list-price rule. This
+recommendation holds under $\pm$20\% changes in every cost parameter and under an average risk
+premium for India. It changes in understandable ways when the market moves (to Indonesia), when
+India is unavailable (to Indonesia, at +20--21\%), and when delivery must be faster than about ten
+days (magnet sourcing first, then air freight and relocated part production).
+
+%=====================================================================
+\appendix
+\section{Corrections to the first version}\label{app:errata}
+
+The first version's code (\texttt{legacy/final.py}) reported a total cost of \usd{66{,}114.80}.
+This is approximately one magnet, 200\,L of helium and India's assembly setup cost; every other cost
+item was zero because of the following errors.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{0.4cm}p{6.6cm}p{7.2cm}}
+\toprule
+\# & Error & Consequence \\
+\midrule
+1 & The bill-of-materials constraint was placed outside its loops & One constraint instead of one per line; parts never bought their components \\
+2 & Labour cost variable bounded only from above & Labour and assembly-labour cost always zero \\
+3 & Component shipments not linked to purchases & Component freight always zero \\
+4 & Each part shipped ``one unit'' to India; India-to-India distance zero & Part freight zero \\
+5 & Packaging variables in no constraint & Packaging cost zero \\
+6 & Import duty defined but not included in the objective & Duty zero \\
+7 & Route-selection binaries for empty routes were free & Hundreds of empty routes reported as used, read as flows from all sixteen countries \\
+8 & Products such as $y \cdot y^{\text{bin}}$ and workers $\times$ days $\times$ binary & Non-convex model; the published linearisation still contained a product of two variables \\
+9 & Prices invented for unavailable items; a non-existent sea route; weights and transport rules unused & Wrong data \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first version's case study (five countries, three parts), its 12\% saving and its sensitivity
+percentages were not produced by the code and are superseded by this report.
+
+\section{Reproducing the results}\label{app:repro}
+
+\begin{verbatim}
+pip install "pulp>=2.8,<3" highspy plotly matplotlib openpyxl
+python run_baseline.py   # base case + rule of thumb -> results/baseline
+python experiments.py    # all scenarios, 15-25 min  -> results/experiments
+python plots.py          # figures                   -> results/figures
+python test_model.py     # tests
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{highs} Q.~Huangfu and J.~A.~J.~Hall. Parallelizing the dual revised simplex method.
+\emph{Mathematical Programming Computation}, 10(1):119--142, 2018. HiGHS solver:
+\url{https://highs.dev}.
+\bibitem{pulp} S.~Mitchell, M.~O'Sullivan and I.~Dunning. PuLP: a linear programming toolkit for
+Python. The University of Auckland, 2011. \url{https://github.com/coin-or/pulp}.
+\end{thebibliography}
+
+\end{document}

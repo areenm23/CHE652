@@ -1,0 +1,51 @@
+{
+  "scenario": {
+    "name": "rule_of_thumb",
+    "n_machines": 1,
+    "market": "India",
+    "max_lead_days": null,
+    "price_scale": 1.0,
+    "wage_scale": 1.0,
+    "duty_scale": 1.0,
+    "air_rate": 0.0035,
+    "sea_rate": 1.55e-06,
+    "setup_scale": 1.0,
+    "handling_days": {
+      "air": 1.0,
+      "sea": 3.0
+    },
+    "blocked": [],
+    "blocked_sourcing": [],
+    "blocked_sites": [],
+    "risk_uplift": {},
+    "fix_assembly": "India",
+    "fix_part_site": "India",
+    "prune": true,
+    "time_limit": 300,
+    "mip_gap": 1e-06
+  },
+  "status": "Optimal",
+  "proven_optimal": true,
+  "solve_seconds": 0.44,
+  "n_variables": 7603,
+  "assembly_site": "India",
+  "market": "India",
+  "delivery_mode": "local",
+  "cost_total_usd": 101575.5,
+  "cost_per_machine_usd": 101575.5,
+  "cost_breakdown_usd": {
+    "purchase": 68207.19,
+    "freight": 233.94,
+    "packaging": 2172.4,
+    "duty": 13635.34,
+    "labour": 10286.64,
+    "assembly_setup": 7040.0
+  },
+  "lead_time_days": 9.67,
+  "countries_used_for_sourcing": [
+    "China"
+  ],
+  "part_sites": [
+    "India"
+  ]
+}
